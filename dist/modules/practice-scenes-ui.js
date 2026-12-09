@@ -17,7 +17,7 @@ export function practicePickerMarkup(parts,range){
      const mine=p.ownCount>0,chosen=selected?.id===p.id;
      return `<button type="button" class="practice-part${mine?' has-role':''}${chosen?' is-selected':''}" data-practice-id="${esc(p.id)}"
         data-role-density="${p.ownedPercent>=30?'high':p.ownedPercent>=10?'medium':'low'}"
-        aria-pressed="${chosen}" aria-label="${esc(p.id+' '+p.title+'、自分のセリフ'+p.ownCount+'件')}">
+        aria-pressed="${chosen}" aria-haspopup="dialog" aria-label="${esc(p.id+' '+p.title+'、自分のセリフ'+p.ownCount+'件')}">
       <span class="practice-part-number">${esc(p.id.slice(1))}</span>
       <span class="practice-part-main"><strong>${esc(p.title)}</strong><small>${esc(p.summary)}</small>
       ${mine?`<span class="practice-meter" aria-label="暗記済み ${p.memorizedPercent}%"><span style="width:${p.memorizedPercent}%"></span></span>`:''}</span>

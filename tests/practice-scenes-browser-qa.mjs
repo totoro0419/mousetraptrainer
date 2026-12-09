@@ -26,7 +26,16 @@ try {
  assert.equal(await page.locator('#range-from').inputValue(),'45');
  assert.equal(await page.locator('#range-to').inputValue(),'74');
  assert.equal(await page.locator('[data-practice-id="S03"]').getAttribute('aria-pressed'),'true');
- await page.locator('[data-mode="cloze"]').click();
+ const sheet=page.locator('#sheet');
+ assert.equal(await sheet.evaluate(el=>el.open),true,'scene tap opens mode picker');
+ assert.match(await sheet.locator('.practice-mode-summary').innerText(),/S03/);
+ assert.equal(await sheet.locator('[data-practice-mode]').count(),2);
+ await sheet.locator('.close-sheet').click();
+ await page.waitForFunction(()=>!document.querySelector('#sheet').open);
+ assert.equal(await page.locator('.practice-picker').count(),1,'cancel returns to scene list');
+ await page.locator('[data-practice-id="S03"]').click();
+ await sheet.locator('[data-practice-mode="cloze"]').click();
+ assert.equal(await sheet.evaluate(el=>el.open),false,'starting closes picker immediately');
  await page.locator('.rehearsal-free .speech').first().waitFor();
  assert.equal(await page.locator('.rehearsal-free .speech').count(),30,'cloze selects exact 30 speeches');
  assert.match(await page.locator('.reader-heading').innerText(),/S03/);
@@ -38,7 +47,10 @@ try {
  assert.equal(await page.locator('#range-scene').inputValue(),'act2');
  assert.equal(await page.locator('#range-from').inputValue(),'594');
  assert.equal(await page.locator('#range-to').inputValue(),'638');
- await page.locator('[data-mode="audio"]').click();
+ assert.equal(await sheet.evaluate(el=>el.open),true);
+ assert.match(await sheet.locator('.practice-mode-summary').innerText(),/S40/);
+ await sheet.locator('[data-practice-mode="audio"]').click();
+ assert.equal(await sheet.evaluate(el=>el.open),false);
  await page.locator('.audio-stage').waitFor();
  assert.match(await page.locator('.reader-heading').innerText(),/S40/);
  assert.match(await page.locator('#session-counter').innerText(),/1\s*\/\s*45/);
@@ -58,6 +70,12 @@ try {
  await page.locator('.practice-group').nth(2).evaluate(group=>{group.open=true;});
  await noLines.click();
  assert.equal(await noLines.getAttribute('aria-pressed'),'true');
+ assert.equal(await sheet.evaluate(el=>el.open),true,'zero-line parts still open picker');
+ await sheet.locator('.close-sheet').click();
+ await page.waitForFunction(()=>!document.querySelector('#sheet').open);
+ await page.locator('[data-mode="cloze"]').click();
+ await page.locator('.rehearsal-free .speech').first().waitFor();
+ assert.match(await page.locator('.reader-heading').innerText(),/S40/,'manual mode buttons still start selected range');
  assert.deepEqual(pageErrors,[],'no browser exceptions');
  console.log('Practice scene browser QA passed: 40 parts, range, cloze, audio, role highlight and zero-line selection');
 }finally{

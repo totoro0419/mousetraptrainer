@@ -43,3 +43,9 @@
 /* The old .reader-count is intentionally hidden on narrow screens; the practice label must remain visible. */
 .practice-current-label{display:block;min-width:0;max-width:min(60vw,480px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;font-size:11px;color:var(--muted);line-height:1.5}
 @media(max-width:600px){.practice-current-label{max-width:min(58vw,290px);font-size:10px}}
+
+/* A scene opens the same mode controls inside the shared modal sheet. */
+.practice-mode-summary{display:grid;gap:5px;padding:6px 0 12px}
+.practice-mode-summary strong{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.practice-mode-summary p{font-size:12px;line-height:1.6}
+.practice-mode-summary+.mode-options{margin:8px 0 0}
