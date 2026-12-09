@@ -29,3 +29,10 @@ export function clozeContextOffset(viewportHeight,targetHeight,cueHeight=0){
  const room=Math.max(20,viewportHeight-targetHeight-20);
  return Math.max(20,Math.min(room,viewportHeight*.42,Math.max(24,cueHeight+12)));
 }
+
+// Use the existing translation verbatim; imported scripts may omit translations.
+export function clozePrompt(mode,entry){
+ const text=typeof entry==='string'?entry:entry?.translation;
+ if(mode==='translation'&&typeof text==='string'&&text.trim())return {text,translated:true};
+ return {text:'タップしてセリフを表示',translated:false};
+}

@@ -3,12 +3,13 @@ import {practiceRangeLabel} from './practice-scenes.js';
 import {icon,esc,el,toast,isSheetOpen} from './ui.js';
 import {directionCue,showDirection,showAnalysis} from './reader.js';
 import {bindLinePlayback} from './audio.js';
-import {normalizeClozeResume,nextOwnIndex,previousCueIndex,clozeContextOffset} from './cloze.js';
+import {normalizeClozeResume,nextOwnIndex,previousCueIndex,clozeContextOffset,clozePrompt} from './cloze.js';
 
 // Cloze is a free-reading surface, not a single-question session.
-export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
+export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mode='cloze'){
  const {small,save}=ctx,role=small.role;
- const old=small.sessions?.cloze;
+ const old=small.sessions?.[mode];
+ const isTranslation=mode==='translation',title=isTranslation?'和訳練習':'穴埋め練習';
  const index=normalizeClozeResume(old?.range?.scene===range.scene&&
   old?.range?.from===range.from&&old?.range?.to===range.to?old:null,lines,role);
  let anchor=Math.max(0,Math.min(lines.length-1,savedIndex||index));
@@ -16,9 +17,9 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
  let disposed=false,scrollTimer=0,highlightTimer=0;
  holder.innerHTML=`<div class="reader-top"><div class="reader-heading">
   <button class="icon-button" data-action="exit" aria-label="練習方法を選び直す">${icon('back')}</button>
-  <div><h1>穴埋め練習</h1><span class="practice-current-label">${esc(role)} · ${esc(practiceRangeLabel(range,sceneName(range.scene)))}</span></div>
+  <div><h1>${title}</h1><span class="practice-current-label">${esc(role)} · ${esc(practiceRangeLabel(range,sceneName(range.scene)))}</span></div>
  </div><span class="reader-count">自分のセリフ ${lines.filter(line=>line.speaker===role).length}件</span></div>
- <div class="page-scroll rehearsal rehearsal-free" tabindex="0" aria-label="穴埋め練習">
+ <div class="page-scroll rehearsal rehearsal-free" tabindex="0" aria-label="${title}">
  <div class="script-body" style="--font:${small.font}px;--reader-leading:${small.leading}"></div></div>`;
  const scroller=holder.querySelector('.rehearsal-free'),body=holder.querySelector('.script-body');
  const resizing=new Map();
@@ -52,17 +53,18 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
  function persist(){
   if(disposed)return;
   small.sessions||={};
-  small.sessions.cloze={version:2,role,range,index:anchor,lineId:lines[anchor]?.id,anchorId:lines[anchor]?.id};
+  small.sessions[mode]={version:2,role,range,index:anchor,lineId:lines[anchor]?.id,anchorId:lines[anchor]?.id};
   save();
  }
  let scene='';
  for(let i=0;i<lines.length;i++){
   const line=lines[i],mine=line.speaker===role;
+  const prompt=mine?clozePrompt(mode,ctx.data.translations?.[line.id]):null;
   if(line.scene!==scene){scene=line.scene;body.append(el(`<div class="scene-divider"><h2>${esc(sceneName(scene))}</h2></div>`));}
   const node=el(`<article class="speech ${mine?'mine':''}" data-id="${esc(line.id)}" data-index="${i}">
   <div class="speech-head"><span class="speaker">${esc(line.speaker)}</span><span class="line-number">${String(line.ordinal).padStart(3,'0')}</span></div>
   ${directionCue(line)}
-  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle" aria-expanded="false" aria-label="セリフ ${line.ordinal} を表示">タップしてセリフを表示</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
+  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle${prompt.translated?' translation-hint':''}"${prompt.translated?' lang="ja"':''} aria-expanded="false" aria-label="${esc(prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`)}">${esc(prompt.text)}</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
   </article>`);
   body.append(node);allNodes.push(node);
   node.querySelector('[data-action=direction]')?.addEventListener('click',event=>{event.stopPropagation();showDirection(line);});
@@ -84,14 +86,15 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
     if(disposed)return;
     resizeAnswer(content,()=>{
      if(show)revealed.add(line.id);else revealed.delete(line.id);
-     toggle.textContent=show?line.text:'タップしてセリフを表示';
+     toggle.textContent=show?line.text:prompt.text;
+     if(isTranslation){if(show)toggle.lang='en';else if(prompt.translated)toggle.lang='ja';else toggle.removeAttribute('lang');}
      toggle.classList.toggle('is-revealed',show);
      stopAudio();stopAudio=()=>{};
      audio.hidden=!show;
      actions.hidden=!show;
      if(show)stopAudio=bindLinePlayback(audio,{dataset:ctx.data.id,id:line.id,rate:()=>small.rate});
      toggle.setAttribute('aria-expanded',String(show));
-     toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:`セリフ ${line.ordinal} を表示`);
+     toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`);
      if(show)toggle.setAttribute('aria-haspopup','dialog');else toggle.removeAttribute('aria-haspopup');
     });
     anchor=i;persist();
