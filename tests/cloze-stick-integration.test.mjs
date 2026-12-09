@@ -116,6 +116,12 @@ test('route integration, modal isolation and dark swipe underlay use shared comp
  assert.match(cloze,/cloze-hide/);
  assert.match(cloze,/cloze-analysis/);
  assert.match(cloze,/isSheetOpen\(\)/);
+ assert.match(cloze,/resizeAnswer\(content,/);
+ assert.match(cloze,/height:from\+'px'/);
+ assert.match(cloze,/height:to\+'px'/);
+ assert.match(cloze,/prefers-reduced-motion: reduce/);
+ assert.match(cloze,/actions\.prepend\(audio\)/);
+ assert.match(css,/\.rehearsal-free\.cloze-motion\{overflow-anchor:none\}/);
  assert.match(stick,/scroller\.isConnected/);
  assert.match(controller,/mountModal\(/);
  assert.match(ui,/d\.dataset\.stickScreen=stickScreen/);

@@ -375,6 +375,12 @@ try{
  await toggle.click();
  assert.equal(await toggle.getAttribute('aria-expanded'),'true','tap independently reveals a line');
  assert.equal(await clozeAudio.isVisible(),true,'revealed line offers original playback');
+ const row=await clozeAudio.evaluate(audio=>{
+  const toolbar=audio.parentElement,buttons=[...toolbar.querySelectorAll('button')],bounds=toolbar.getBoundingClientRect();
+  const rects=buttons.map(b=>b.getBoundingClientRect());
+  return {count:buttons.length,oneRow:rects.every(r=>Math.abs(r.top-rects[0].top)<3),fits:rects.every(r=>r.right<=bounds.right+1)};
+ });
+ assert.deepEqual(row,{count:4,oneRow:true,fits:true},'audio and all three actions share one compact row');
  await clozeAudio.click();
  await page.locator('.cloze-line-audio[data-audio-state="playing"]').waitFor({timeout:12000});
  await clozeAudio.click();
@@ -408,6 +414,38 @@ try{
  assert.equal(await pairToggles.count(),2,'full-range practice shows independent own lines');
  assert.equal(await pairToggles.nth(0).getAttribute('aria-expanded'),'false');
  assert.equal(await pairToggles.nth(1).getAttribute('aria-expanded'),'false');
+ // Sample the actual layout halfway through opening and closing.
+ const motion=await pairToggles.nth(0).evaluate(button=>{
+  const content=button.parentElement,node=content.parentElement,next=node.nextElementSibling;
+  const snapshot=()=>({height:content.getBoundingClientRect().height,next:next.getBoundingClientRect().top-node.getBoundingClientRect().top});
+  const heightAnimation=()=>content.getAnimations().find(a=>a.effect?.getKeyframes().some(k=>k.height));
+  const sample=animation=>{
+   if(!animation)throw Error('Expected measured height animation');
+   animation.pause();animation.currentTime=0;const start=snapshot();
+   animation.currentTime=animation.effect.getTiming().duration/2;const middle=snapshot();
+   animation.finish();const end=snapshot();
+   return {start,middle,end};
+  };
+  const before=snapshot();
+  button.click();const opening=sample(heightAnimation());
+  content.querySelector('.cloze-hide').click();const closing=sample(heightAnimation());
+  return {before,opening,closing,inlineHeight:content.style.height};
+ });
+ assert.ok(Math.abs(motion.opening.start.height-motion.before.height)<2,'opening starts at hidden height');
+ assert.ok(motion.opening.start.height<motion.opening.middle.height&&motion.opening.middle.height<motion.opening.end.height,'opening interpolates real height');
+ assert.ok(motion.opening.start.next<motion.opening.middle.next&&motion.opening.middle.next<motion.opening.end.next,'following dialogue moves continuously');
+ assert.ok(motion.closing.start.height>motion.closing.middle.height&&motion.closing.middle.height>motion.closing.end.height,'closing interpolates height');
+ assert.ok(Math.abs(motion.closing.end.height-motion.before.height)<2,'closing restores natural height');
+ assert.equal(motion.inlineHeight,'','no fixed inline height remains');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await pairToggles.nth(0).evaluate(button=>{
+  const content=button.parentElement;
+  button.click();const open=content.getAnimations().some(a=>a.effect?.getKeyframes().some(k=>k.height));
+  content.querySelector('.cloze-hide').click();
+  return {open,closed:!content.classList.contains('cloze-resizing'),expanded:button.getAttribute('aria-expanded')};
+ });
+ assert.deepEqual(reduced,{open:false,closed:true,expanded:'false'},'reduced motion skips height animation');
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await pairToggles.nth(0).click();
  assert.equal(await pairToggles.nth(1).getAttribute('aria-expanded'),'false','first reveal never affects another line');
  await page.locator('.stick-base').focus();

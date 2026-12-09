@@ -21,6 +21,34 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
  <div class="page-scroll rehearsal rehearsal-free" tabindex="0" aria-label="穴埋め練習">
  <div class="script-body" style="--font:${small.font}px;--reader-leading:${small.leading}"></div></div>`;
  const scroller=holder.querySelector('.rehearsal-free'),body=holder.querySelector('.script-body');
+ const resizing=new Map();
+ // Animate actual layout height so following dialogue moves continuously.
+ function resizeAnswer(content,mutate){
+  const previous=resizing.get(content);
+  const animate=typeof content.animate==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from=animate?content.getBoundingClientRect().height:0;
+  if(animate)scroller.classList.add('cloze-motion');
+  previous?.cancel();resizing.delete(content);
+  content.classList.remove('cloze-resizing');
+  mutate();
+  const to=animate?content.getBoundingClientRect().height:0;
+  if(!animate||Math.abs(to-from)<1){
+   if(!resizing.size)scroller.classList.remove('cloze-motion');
+   return;
+  }
+  content.classList.add('cloze-resizing');
+  const animation=content.animate([
+   {height:from+'px',opacity:.82},
+   {height:to+'px',opacity:1}
+  ],{duration:Math.min(340,220+Math.abs(to-from)*.18),easing:'cubic-bezier(.22,1,.36,1)'});
+  resizing.set(content,animation);
+  const settle=()=>{
+   if(resizing.get(content)!==animation)return;
+   resizing.delete(content);content.classList.remove('cloze-resizing');
+   if(!resizing.size)scroller.classList.remove('cloze-motion');
+  };
+  animation.finished.then(settle,settle);
+ }
  function persist(){
   if(disposed)return;
   small.sessions||={};
@@ -41,10 +69,10 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
   node.querySelector('.cloze-analysis')?.addEventListener('click',()=>showAnalysis(line,ctx));
   if(mine){
    ownNodes.push({index:i,node});
-   const toggle=node.querySelector('.cloze-toggle');
+   const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
    const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-hide">もう一度隠す</button><button type="button" class="secondary cloze-review">要復習</button><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
-   toggle.after(audio,actions);
+   actions.prepend(audio);toggle.after(actions);
    const reviewButton=actions.querySelector('.cloze-review'),masterButton=actions.querySelector('.cloze-mastered');
    const syncReview=()=>{
     const checked=!!ctx.progress[line.id]?.review;
@@ -65,16 +93,18 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
    audioStops.push(()=>stopAudio());
    function setRevealed(show){
     if(disposed)return;
-    if(show)revealed.add(line.id);else revealed.delete(line.id);
-    toggle.textContent=show?line.text:'タップしてセリフを表示';
-    toggle.classList.toggle('is-revealed',show);
-    stopAudio();stopAudio=()=>{};
-    audio.hidden=!show;
-    actions.hidden=!show;
-    if(show)stopAudio=bindLinePlayback(audio,{dataset:ctx.data.id,id:line.id,rate:()=>small.rate});
-    toggle.setAttribute('aria-expanded',String(show));
-    toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:`セリフ ${line.ordinal} を表示`);
-    if(show)toggle.setAttribute('aria-haspopup','dialog');else toggle.removeAttribute('aria-haspopup');
+    resizeAnswer(content,()=>{
+     if(show)revealed.add(line.id);else revealed.delete(line.id);
+     toggle.textContent=show?line.text:'タップしてセリフを表示';
+     toggle.classList.toggle('is-revealed',show);
+     stopAudio();stopAudio=()=>{};
+     audio.hidden=!show;
+     actions.hidden=!show;
+     if(show)stopAudio=bindLinePlayback(audio,{dataset:ctx.data.id,id:line.id,rate:()=>small.rate});
+     toggle.setAttribute('aria-expanded',String(show));
+     toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:`セリフ ${line.ordinal} を表示`);
+     if(show)toggle.setAttribute('aria-haspopup','dialog');else toggle.removeAttribute('aria-haspopup');
+    });
     anchor=i;persist();
    }
    toggle.addEventListener('click',()=>{
@@ -142,6 +172,8 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
   persist();disposed=true;clearTimeout(scrollTimer);clearTimeout(highlightTimer);
   window.removeEventListener('keydown',keyboard);
   window.removeEventListener('progresschange',onProgressChange);
+  for(const [content,animation] of resizing){animation.cancel();content.classList.remove('cloze-resizing');}
+  resizing.clear();scroller.classList.remove('cloze-motion');
   for(const stop of audioStops)stop();
   ctx.stickTarget?.('cloze',null);
  };
