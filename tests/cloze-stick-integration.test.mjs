@@ -113,10 +113,14 @@ test('route integration, modal isolation and dark swipe underlay use shared comp
  assert.match(cloze,/ctx\.stickTarget\?\.\('cloze'/);
  assert.match(cloze,/cloze-line-audio/);
  assert.match(cloze,/showAnalysis\(line,ctx\)/);
- assert.match(cloze,/cloze-hide/);
+ assert.doesNotMatch(cloze,/cloze-hide/);
+ assert.match(cloze,/node\.addEventListener\('click',event=>\{/);
+ assert.match(cloze,/event\.target\.closest\('button,a,input,select,textarea,summary,\[contenteditable\]'\)/);
+ assert.match(cloze,/setRevealed\(!revealed\.has\(line\.id\)\)/);
+ assert.match(cloze,/flip\.addEventListener\('keydown'/);
  assert.doesNotMatch(cloze,/cloze-review/);
- assert.match(cloze,/class="secondary cloze-mastered"[^<]*>覚えた<\/button><button type="button" class="secondary cloze-hide"/);
- assert.match(css,/\.rehearsal-free \.cloze-hide\{margin-left:auto;/);
+ assert.match(cloze,/class="secondary cloze-mastered"[^<]*>覚えた<\/button>/);
+ assert.match(css,/\.rehearsal-free \.cloze-toggle\.is-revealed\{display:inline-block;width:auto;/);
  assert.match(cloze,/cloze-analysis/);
  assert.match(cloze,/isSheetOpen\(\)/);
  assert.match(cloze,/resizeAnswer\(content,/);

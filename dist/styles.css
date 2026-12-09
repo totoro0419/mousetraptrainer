@@ -705,7 +705,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .rehearsal-free .cloze-progress-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:8px 0 0}
 .rehearsal-free .cloze-progress-actions .secondary{padding:6px 9px;font-size:11px;min-height:36px;white-space:nowrap;flex:0 1 auto}
 .rehearsal-free .cloze-progress-actions .cloze-line-audio{width:36px;height:36px;flex:0 0 36px;margin:0}
-.rehearsal-free .cloze-hide{margin-left:auto;color:var(--accent-ink)}
+.rehearsal-free .speech.mine{cursor:pointer}
+.rehearsal-free .speech-head[role="button"]{cursor:pointer;outline-offset:4px}
+.rehearsal-free .cloze-toggle.is-revealed{display:inline-block;width:auto;max-width:100%;min-height:0;padding:0;border:0}
 @media(max-width:380px){
  .rehearsal-free .cloze-progress-actions{gap:4px}
  .rehearsal-free .cloze-progress-actions .secondary{padding-inline:5px;font-size:10px}

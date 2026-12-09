@@ -62,7 +62,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
   const prompt=mine?clozePrompt(mode,ctx.data.translations?.[line.id]):null;
   if(line.scene!==scene){scene=line.scene;body.append(el(`<div class="scene-divider"><h2>${esc(sceneName(scene))}</h2></div>`));}
   const node=el(`<article class="speech ${mine?'mine':''}" data-id="${esc(line.id)}" data-index="${i}">
-  <div class="speech-head"><span class="speaker">${esc(line.speaker)}</span><span class="line-number">${String(line.ordinal).padStart(3,'0')}</span></div>
+  <div class="speech-head"${mine?` role="button" tabindex="0" aria-expanded="false" aria-label="セリフ ${line.ordinal} の英文を表示"`:'' }><span class="speaker">${esc(line.speaker)}</span><span class="line-number">${String(line.ordinal).padStart(3,'0')}</span></div>
   ${directionCue(line)}
   <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle"${prompt.translated?' data-translation-hint lang="ja"':''} aria-expanded="false" aria-label="${esc(prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`)}">${esc(prompt.text)}</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
   </article>`);
@@ -71,9 +71,9 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
   node.querySelector('.cloze-analysis')?.addEventListener('click',()=>showAnalysis(line,ctx));
   if(mine){
    ownNodes.push({index:i,node});
-   const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content');
+   const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content'),flip=node.querySelector('.speech-head');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
-   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button><button type="button" class="secondary cloze-hide">'+(isTranslation?'和訳に戻す':'もう一度隠す')+'</button></div>');
+   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
    actions.prepend(audio);toggle.after(actions);
    const masterButton=actions.querySelector('.cloze-mastered');
    masterButton.addEventListener('click',()=>{
@@ -94,6 +94,8 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
      actions.hidden=!show;
      if(show)stopAudio=bindLinePlayback(audio,{dataset:ctx.data.id,id:line.id,rate:()=>small.rate});
      toggle.setAttribute('aria-expanded',String(show));
+     flip.setAttribute('aria-expanded',String(show));
+     flip.setAttribute('aria-label',`セリフ ${line.ordinal} ${show?(prompt.translated?'を和訳に戻す':'を隠す'):'の英文を表示'}`);
      toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`);
      if(show)toggle.setAttribute('aria-haspopup','dialog');else toggle.removeAttribute('aria-haspopup');
     });
@@ -103,7 +105,15 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
     if(disposed)return;
     if(revealed.has(line.id))showAnalysis(line,ctx);else setRevealed(true);
    });
-   actions.querySelector('.cloze-hide').addEventListener('click',()=>{setRevealed(false);toggle.focus({preventScroll:true});});
+   // Text and action buttons keep their own behavior; the rest of the speech flips it.
+   const flipCard=()=>setRevealed(!revealed.has(line.id));
+   node.addEventListener('click',event=>{
+    if(event.target.closest('button,a,input,select,textarea,summary,[contenteditable]'))return;
+    flipCard();
+   });
+   flip.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.code==='Space'){event.preventDefault();if(!event.repeat)flipCard();}
+   });
   }
  }
  const isOwn=i=>lines[i]?.speaker===role;
