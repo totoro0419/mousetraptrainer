@@ -55,7 +55,7 @@ export function createUpdateManager({serviceWorker,doc,win,beforeReload,reload,o
   }catch(error){report(error);}
  }
  function stageFutureUpdate(){
-  if(!registration||doc.hidden)return;
+  if(!registration||doc.hidden||win.navigator?.onLine===false)return;
   void registration.update().catch(report);
  }
  async function start(){
@@ -66,7 +66,14 @@ export function createUpdateManager({serviceWorker,doc,win,beforeReload,reload,o
   serviceWorker.addEventListener('controllerchange',onControllerChange);
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&!opening)stageFutureUpdate();});
   win.addEventListener('pageshow',event=>{if(event.persisted&&!opening)stageFutureUpdate();});
+  win.addEventListener('online',()=>{
+   if(opening)return;
+   if(registration){stageFutureUpdate();return;}
+   // A cached launch skipped registration; only stage updates after reconnection.
+   void serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(next=>{registration=next;stageFutureUpdate();}).catch(report);
+  });
   try{
+   if(serviceWorker.controller&&win.navigator?.onLine===false)return 'ready';
    onStage('checking');
    registration=await Promise.race([
     serviceWorker.register('./sw.js',{updateViaCache:'none'}),
