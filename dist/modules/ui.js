@@ -48,7 +48,7 @@ function animateSheetDismiss(d,offset=0){
   if(d.open)d.close();
  },()=>{}).finally(()=>animation.cancel());
 }
-export function openSheet(title,content,{wide=false,onclose,setup,stickScreen=null}={}){
+export function openSheet(title,content,{wide=false,onclose,onDismiss,setup,stickScreen=null}={}){
  const d=document.querySelector('#sheet'),wasOpen=d.open;
  // A new sheet may replace one that is still closing.
  if(dismissAnimation){const animation=dismissAnimation;dismissAnimation=null;animation.cancel();}
@@ -68,9 +68,10 @@ export function openSheet(title,content,{wide=false,onclose,setup,stickScreen=nu
   b.setAttribute('aria-label',expanded?'小さく表示':'大きく表示');b.innerHTML=icon(expanded?'down':'up');
  };
  let ignoreHandleClick=false;
- d.querySelector('.close-sheet').onclick=()=>closeSheet();
+ const dismiss=()=>onDismiss?onDismiss():closeSheet();
+ d.querySelector('.close-sheet').onclick=dismiss;
  d.querySelector('.expand-sheet').onclick=toggleExpanded;
- d.oncancel=e=>{e.preventDefault();closeSheet();};
+ d.oncancel=e=>{e.preventDefault();dismiss();};
  handle.onclick=()=>{if(!ignoreHandleClick)toggleExpanded();};
  d.onclose=()=>{
   currentCleanup?.();currentCleanup=null;
@@ -78,7 +79,7 @@ export function openSheet(title,content,{wide=false,onclose,setup,stickScreen=nu
   onClose?.();
   if(invoker?.isConnected)invoker.focus({preventScroll:true});
  };
- d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)closeSheet();}};
+ d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)dismiss();}};
  // Header: pointer capture keeps the gesture even when the finger leaves the handle.
  let drag=null;
  const translate=dy=>{d.style.transform=dy>0?`translateY(${dy}px)`:'';};
@@ -91,7 +92,7 @@ export function openSheet(title,content,{wide=false,onclose,setup,stickScreen=nu
  };
  const finish=(dy,dx,ms,allowExpand=true)=>{
   const action=sheetSwipeDecision(dy,dx,ms);
-  if(action==='dismiss')animateSheetDismiss(d,dy);
+  if(action==='dismiss'){if(onDismiss)dismiss();else animateSheetDismiss(d,dy);}
   else{settle(dy);if(allowExpand&&action==='expand'&&!d.classList.contains('expanded'))toggleExpanded();}
  };
  header.onpointerdown=e=>{

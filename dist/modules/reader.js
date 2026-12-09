@@ -28,9 +28,9 @@ export function showDirection(line){
  const original=typeof d==='object'?plain(d.original):'';
  openSheet('ト書き',`<div class="direction-sheet-summary"><h3>日本語要約</h3><p>${esc(typeof d==='string'?d:plain(d.ja)||'日本語要約は未収録です。')}</p></div>${original?`<div class="sheet-section"><h3>英語原文</h3><p class="direction-original" lang="en">${esc(original)}</p></div>`:''}`);
 }
-export function showDictionary(line,token,ctx){const d=lookupDictionary(ctx.data.dictionary,token),v=token.entry;
+export function showDictionary(line,token,ctx,{returnToAnalysis=null,wide=false}={}){const d=lookupDictionary(ctx.data.dictionary,token),v=token.entry;
  const isGeneric=Array.isArray(d?.tags)&&d.tags.includes('dictionary-expansion');
- openSheet(v?.lemma||d?.lemma||token.text,`<div class="dictionary-word" lang="en">${esc(v?.lemma||d?.lemma||token.text)}</div><div class="dictionary-meta">${esc(d?.pos||'品詞未収録')} ${esc(d?.ipa||'')}</div>${d||v?`<p class="meaning">${esc(d?.coreMeaning||v?.meaning||d?.contextMeaning)}</p><div class="sheet-section"><h3>${isGeneric?'劇中での確認':'このセリフでは'}</h3><p>${isGeneric?'基本の意味を参考に、前後のセリフと日本語訳で実際の意味を確認してください。':esc(v?.meaning||d.contextMeaning||'個別の語釈は未収録です。')}</p>${d?.contextExplanation?`<p class="subtle" style="margin-top:10px">${esc(d.contextExplanation)}</p>`:''}</div>${d?.pattern||d?.forms?`<div class="sheet-section"><h3>語法・表現</h3>${d.pattern?`<p lang="en"><strong>${esc(d.pattern)}</strong></p>`:''}<p>${esc(d.patternDesc||d.forms)}</p></div>`:''}`:`<p>この単語の辞書データは未収録です。</p><p class="subtle" style="margin-top:12px">セリフの解説で、日本語訳や登録済みの表現を確認できます。</p>`}<div class="sheet-section"><h3>セリフ</h3><p lang="en" class="analysis-quote">${esc(line.text)}</p>${button('セリフの解説を見る','analyze-word','secondary')}</div>`,{setup:sheet=>{sheet.querySelector('[data-action=analyze-word]').onclick=()=>showAnalysis(line,ctx);}});
+ openSheet(v?.lemma||d?.lemma||token.text,`<div class="dictionary-word" lang="en">${esc(v?.lemma||d?.lemma||token.text)}</div><div class="dictionary-meta">${esc(d?.pos||'品詞未収録')} ${esc(d?.ipa||'')}</div>${d||v?`<p class="meaning">${esc(d?.coreMeaning||v?.meaning||d?.contextMeaning)}</p><div class="sheet-section"><h3>${isGeneric?'劇中での確認':'このセリフでは'}</h3><p>${isGeneric?'基本の意味を参考に、前後のセリフと日本語訳で実際の意味を確認してください。':esc(v?.meaning||d?.contextMeaning||'個別の語釈は未収録です。')}</p>${d?.contextExplanation?`<p class="subtle" style="margin-top:10px">${esc(d.contextExplanation)}</p>`:''}</div>${d?.pattern||d?.forms?`<div class="sheet-section"><h3>語法・表現</h3>${d.pattern?`<p lang="en"><strong>${esc(d.pattern)}</strong></p>`:''}<p>${esc(d.patternDesc||d.forms)}</p></div>`:''}`:`<p>この単語の辞書データは未収録です。</p><p class="subtle" style="margin-top:12px">セリフの解説で、日本語訳や登録済みの表現を確認できます。</p>`}<div class="sheet-section"><h3>セリフ</h3><p lang="en" class="analysis-quote">${esc(line.text)}</p>${button(returnToAnalysis?'セリフの解説に戻る':'セリフの解説を見る','analyze-word','secondary')}</div>`,{wide,onDismiss:returnToAnalysis,setup:sheet=>{sheet.querySelector('[data-action=analyze-word]').onclick=returnToAnalysis||(()=>showAnalysis(line,ctx));if(returnToAnalysis){const back=sheet.querySelector('.close-sheet');back.setAttribute('aria-label','セリフの解説に戻る');back.innerHTML=icon('back');}}});
 }
 // The provided JSON contains translations, not a per-line intent/acting essay.
 // Resolve adjacent lines in the same scene without inferring dramatic intent.
@@ -68,10 +68,27 @@ export function analysisLanguageSections(grammar=[],vocab=[]){
  const vocabularySection=vocab.length?`<div class="sheet-section"><h3>重要表現</h3>${vocab.map((v,i)=>`<button class="scene-link" data-vocab="${i}"><span class="scene-link-text"><strong lang="en">${esc(v.surface)}</strong><small>${esc(v.meaning)}</small></span>${icon('chevron')}</button>`).join('')}</div>`:'';
  return grammarSection+vocabularySection;
 }
-export function showAnalysis(line,ctx,{returnTo=null}={}){
+// Share dictionary matching and token rendering between reading and analysis.
+export function dictionaryTokens(line,data){
+ return tokenize(line.text,[...(data.vocabulary[line.id]||[]),...matchingDictionaryPhrases(data.dictionary,line.text)]).map(token=>{
+  const d=(token.word||token.entry)&&lookupDictionary(data.dictionary,token);
+  return {...token,hasMeaning:!!(plain(token.entry?.meaning).trim()||plain(d?.coreMeaning).trim()||plain(d?.contextMeaning).trim())};
+ });
+}
+function renderDictionaryWords(paragraph,line,ctx,onWord){
+ paragraph.replaceChildren();
+ for(const token of dictionaryTokens(line,ctx.data)){
+  if(token.hasMeaning){
+   const b=document.createElement('button');b.type='button';b.className='word'+(token.entry?' phrase':'');
+   b.textContent=token.text;b.setAttribute('aria-label',`${token.text} の意味`);
+   b.onclick=()=>onWord(token,b);paragraph.append(b);
+  }else paragraph.append(document.createTextNode(token.text));
+ }
+}
+export function showAnalysis(line,ctx,{returnTo=null,restore=null}={}){
  const {data,progress,small,setProgress,save}=ctx,t=data.translations[line.id],translation=typeof t==='string'?t:t?.translation,
   grammar=data.grammar[line.id]||[],vocab=data.vocabulary[line.id]||[],p=progress[line.id]||{},note=small.notes?.[line.id]||{};
- const wide=isSheetOpen()&&document.querySelector('#sheet').classList.contains('expanded');
+ const wide=restore?.wide??(isSheetOpen()&&document.querySelector('#sheet').classList.contains('expanded'));
  openSheet(`${line.speaker} · セリフ ${line.ordinal}`,`${returnTo?button('元のセリフに戻る','return-origin','text-button','back'):''}<p lang="en" class="analysis-quote">${esc(line.text)}</p><h3 class="eyebrow" style="margin-bottom:10px">日本語訳</h3><p>${esc(translation||'日本語訳は未収録です。')}</p>${analysisNarrative(line,data)}<details class="analysis-personal"><summary>自分の解釈・演技メモ</summary><label class="form-stack" style="margin-top:12px;font-size:12px">セリフの意図<input id="context-note" placeholder="相手に何を伝えたい？" value="${esc(note.context||'')}" maxlength="2000"></label><label class="form-stack" style="margin-top:12px;font-size:12px">演技メモ<input id="acting-note" placeholder="間の取り方・視線・強調する語など" value="${esc(note.acting||'')}" maxlength="2000"></label></details>${analysisLanguageSections(grammar,vocab)}<div class="sheet-section"><h3>学習状態</h3><div class="button-row">${button(labels[p.level||0],'level-analysis','secondary','check')}${button(p.review?'要復習を解除':'要復習に追加','review-analysis','secondary','flag')}</div></div>`,{wide,stickScreen:'analysis',setup:sheet=>{
   const audioButton=el('<button type="button" class="icon-button line-audio-button" data-action="analysis-audio" aria-label="セリフの音声を再生"></button>');
   sheet.querySelector('.sheet-heading > div').prepend(audioButton);
@@ -79,7 +96,22 @@ export function showAnalysis(line,ctx,{returnTo=null}={}){
   const level=sheet.querySelector('[data-action=level-analysis]'),review=sheet.querySelector('[data-action=review-analysis]');
   level.onclick=()=>{setProgress(line.id,advanceProgress(progress[line.id]));level.querySelector('span').textContent=labels[progress[line.id].level];};
   review.onclick=()=>{setProgress(line.id,{...progress[line.id],review:!progress[line.id]?.review,updatedAt:Date.now()});review.querySelector('span').textContent=progress[line.id].review?'要復習を解除':'要復習に追加';};
-  sheet.querySelectorAll('[data-vocab]').forEach(b=>b.onclick=()=>showDictionary(line,{text:vocab[b.dataset.vocab].surface,entry:vocab[b.dataset.vocab]},ctx));
+  const quote=sheet.querySelector('.analysis-quote');
+  function openWord(token,button){
+   const body=sheet.querySelector('.sheet-body');
+   const state={wide:sheet.classList.contains('expanded'),scrollTop:body.scrollTop,
+    details:[...body.querySelectorAll('details')].map(d=>d.open),
+    focus:[...body.querySelectorAll('.analysis-quote .word,[data-vocab]')].indexOf(button)};
+   showDictionary(line,token,ctx,{wide:state.wide,returnToAnalysis:()=>showAnalysis(line,ctx,{returnTo,restore:state})});
+  }
+  renderDictionaryWords(quote,line,ctx,openWord);
+  sheet.querySelectorAll('[data-vocab]').forEach(b=>b.onclick=()=>openWord({text:vocab[b.dataset.vocab].surface,entry:vocab[b.dataset.vocab]},b));
+  if(restore){
+   const body=sheet.querySelector('.sheet-body');
+   body.querySelectorAll('details').forEach((d,i)=>{d.open=!!restore.details[i];});
+   body.scrollTop=restore.scrollTop;
+   body.querySelectorAll('.analysis-quote .word,[data-vocab]')[restore.focus]?.focus({preventScroll:true});
+  }
   sheet.querySelectorAll('[data-related-id]').forEach(b=>b.onclick=()=>{const target=data.lines.find(item=>item.id===b.dataset.relatedId);if(target){showAnalysis(target,ctx,{returnTo:line});sheet.querySelector('.sheet-body').scrollTop=0;sheet.querySelector('.close-sheet').focus({preventScroll:true});}});
   sheet.querySelector('[data-action=return-origin]')?.addEventListener('click',()=>{showAnalysis(returnTo,ctx);sheet.querySelector('.sheet-body').scrollTop=0;sheet.querySelector('.close-sheet').focus({preventScroll:true});});
   const storeNote=()=>{small.notes||={};small.notes[line.id]={context:sheet.querySelector('#context-note').value,acting:sheet.querySelector('#acting-note').value};save();};
@@ -92,7 +124,7 @@ export function speechNode(line,ctx,{words=true}={}){const p=ctx.progress[line.i
  let suppressed=false;
  node.addEventListener('click',e=>{if(suppressed){e.preventDefault();e.stopImmediatePropagation();}else if(!e.target.closest('button,a,input,select,textarea,[contenteditable]')&&!window.getSelection()?.toString())showAnalysis(line,ctx);},true);
  node.addEventListener('keydown',e=>{if(e.target===node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showAnalysis(line,ctx);}});
- node.renderWords=()=>{if(node.dataset.tokenized||!words)return;node.dataset.tokenized='1';const paragraph=node.querySelector('.speech-text');paragraph.replaceChildren();for(const token of tokenize(line.text,[...(ctx.data.vocabulary[line.id]||[]),...matchingDictionaryPhrases(ctx.data.dictionary,line.text)])){const d=(token.word||token.entry)&&lookupDictionary(ctx.data.dictionary,token),hasMeaning=plain(token.entry?.meaning).trim()||plain(d?.coreMeaning).trim()||plain(d?.contextMeaning).trim();if(hasMeaning){const b=document.createElement('button');b.type='button';b.className='word'+(token.entry?' phrase':'');b.textContent=token.text;b.setAttribute('aria-label',`${token.text} の意味`);b.onclick=()=>showDictionary(line,token,ctx);paragraph.append(b);}else paragraph.append(document.createTextNode(token.text));}};
+ node.renderWords=()=>{if(node.dataset.tokenized||!words)return;node.dataset.tokenized='1';renderDictionaryWords(node.querySelector('.speech-text'),line,ctx,token=>showDictionary(line,token,ctx));};
  let gesture;
  node.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button:not(.word)'))return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,locked:false};},{passive:true});
  node.addEventListener('pointermove',e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(!gesture.locked){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){gesture=null;return;}if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.5){gesture.locked=true;node.setPointerCapture(e.pointerId);}else return;}gesture.dx=dx;const hint=node.querySelector('.swipe-hint');hint.style.opacity=Math.min(1,Math.abs(dx)/70);hint.textContent=dx>0?`→ ${labels[((ctx.progress[line.id]?.level||0)+1)%3]}`:'要復習を切り替え ←';hint.classList.toggle('left',dx<0);node.querySelector('.speech-inner').style.transform=`translateX(${Math.max(-100,Math.min(100,dx*.65))}px)`;});
