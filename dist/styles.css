@@ -752,6 +752,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 
 /* Translation prompts share the cloze interaction, with readable Japanese text. */
 .rehearsal-free .cloze-toggle[data-translation-hint]:not(.is-revealed){
- color:var(--ink);font-size:var(--font);font-weight:400;line-height:var(--reader-leading);
+ color:var(--ink);font-size:max(14px,calc(var(--font) * .8));font-weight:400;line-height:var(--reader-leading);
  white-space:pre-wrap;overflow-wrap:anywhere;
 }
