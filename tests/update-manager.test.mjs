@@ -100,3 +100,16 @@ test('a delayed server check yields the offline-capable app after timeout',async
  assert.equal(await f.manager.start(),'ready');
  assert.equal(f.counts().reloadCount,0);
 });
+
+test('offline controlled startup skips registration and stages only after reconnection',async()=>{
+ const f=fixture();let registrations=0;
+ f.win.navigator={onLine:false};
+ f.serviceWorker.register=async()=>{registrations++;return f.registration;};
+ assert.equal(await f.manager.start(),'ready');
+ assert.equal(registrations,0);
+ assert.equal(f.counts().updateCount,0);
+ f.win.navigator.onLine=true;f.win.fire('online');await flush();
+ assert.equal(registrations,1);
+ assert.equal(f.counts().updateCount,1);
+ assert.equal(f.counts().reloadCount,0);
+});

@@ -1,4 +1,5 @@
 import {receivedDailyItems} from './daily-notifications.js';
+import {fetchNotificationJSON} from './notification-data.js';
 // Per-device notification inbox; announcements are edited in GitHub and published with Pages.
 const READ_KEY='mt-notifications-read-v1';
 const WELCOME_KEY='mt-welcome-installed-v1';
@@ -58,12 +59,13 @@ export function openNotificationSnapshot(items){
  return items;
 }
 export function unreadNotifications(items){return items.reduce((n,item)=>n+(item.read?0:1),0);}
+export function cachedAnnouncements(){return normalizeAnnouncements({items:readStored(CACHE_KEY,[])});}
 export async function fetchAnnouncements(){
- const fallback=normalizeAnnouncements({items:readStored(CACHE_KEY,[])});
+ const fallback=cachedAnnouncements();
  try{
-  const response=await fetch(new URL('../data/notifications.json',import.meta.url),{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const items=normalizeAnnouncements(await response.json());
+  const feed=await fetchNotificationJSON(new URL('../data/notifications.json',import.meta.url));
+  if(!Array.isArray(feed?.items))return fallback;
+  const items=normalizeAnnouncements(feed);
   writeStored(CACHE_KEY,items);
   return items;
  }catch{return fallback;}

@@ -1,4 +1,5 @@
 // In-app daily editorial notifications. Never request OS notification permission.
+import {fetchNotificationJSON} from './notification-data.js';
 const RECEIVED_KEY='mt-daily-received-v1';
 const isoDate=/^\d{4}-\d{2}-\d{2}$/;
 const speechId=/^act(?:1-scene[12]|2)-speech-\d{4}$/;
@@ -42,13 +43,13 @@ export async function receiveDailyToday(now=new Date()){
  const prior=receivedDailyItems();
  if(prior.some(item=>item.date===date))return false;
  try{
-  const response=await fetch(new URL('../data/daily-editorial.json',import.meta.url),{cache:'no-store'});
-  if(!response.ok)return false;
-  const feed=await response.json();
+  const feed=await fetchNotificationJSON(new URL('../data/daily-editorial.json',import.meta.url));
   const raw=Array.isArray(feed.items)?feed.items.find(item=>item.date===date):null;
   const next=normalize(raw);
   if(!next)return false; // No retroactive claim: only today's entry can be received.
-  localStorage.setItem(RECEIVED_KEY,JSON.stringify([...prior,next]));
+  const latest=receivedDailyItems();
+  if(latest.some(item=>item.date===date))return false;
+  localStorage.setItem(RECEIVED_KEY,JSON.stringify([...latest,next]));
   return true;
  }catch{return false;}
 }

@@ -13,7 +13,7 @@ import {readStickSettings,saveStickSettings,normalizeStickSettings,STICK_SCREENS
 import {createStickController} from './modules/stick-controller.js';
 async function fetchData(url){const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error(`HTTP ${response.status}`);return response.json();}
 import {openRoleMenu,closeRoleMenu} from './modules/role-menu.js';
-import {fetchAnnouncements,notificationFeed,unreadNotifications,openNotificationSnapshot,recordInstalledWelcome} from './modules/notifications.js';
+import {cachedAnnouncements,fetchAnnouncements,notificationFeed,unreadNotifications,openNotificationSnapshot,recordInstalledWelcome} from './modules/notifications.js';
 import {receiveDailyToday,quoteSentence,festivalDaysRemaining} from './modules/daily-notifications.js';
 import {isInstalledPwa,offlineAudioStatus,downloadEntireAudio,isAudioDownloadRunning,OFFLINE_AUDIO_CACHE,OFFLINE_AUDIO_TOTAL} from './modules/offline-audio.js';
 import {createUpdateManager} from './modules/update-manager.js';
@@ -178,11 +178,17 @@ function openNotificationInbox(){
    button.addEventListener('click',()=>{void jumpToNotificationLine(button.dataset.notificationLine);}));
  }});
 }
-async function refreshNotifications(){
- if(!isInstalledPwa()){announcements=[];return;}
- const [feed]=await Promise.all([fetchAnnouncements(),receiveDailyToday()]);
- announcements=feed;
+let notificationRefresh=null;
+function refreshNotifications(){
+ if(!isInstalledPwa()){announcements=[];return Promise.resolve();}
+ if(notificationRefresh)return notificationRefresh;
+ announcements=cachedAnnouncements();
  updateNotificationBadge();
+ notificationRefresh=Promise.allSettled([
+  fetchAnnouncements().then(feed=>{announcements=feed;updateNotificationBadge();}),
+  receiveDailyToday().then(()=>updateNotificationBadge())
+ ]).finally(()=>{notificationRefresh=null;});
+ return notificationRefresh;
 }
 function greetInstalledDevice(){
  const first=recordInstalledWelcome();
@@ -479,6 +485,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 async function installApp(){if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else openSheet('ホーム画面に追加',`<p>Android / Chrome：ブラウザーのメニューから「アプリをインストール」または「ホーム画面に追加」を選びます。</p><div class="sheet-section"><p>iPhone / iPad：Safariの共有メニューから「ホーム画面に追加」を選びます。</p></div><div class="sheet-section"><p class="subtle">すでにインストール済みの場合は、そのまま使えます。ブラウザーによってインストール操作は異なります。</p></div>`);}
 window.addEventListener('hashchange',render);window.addEventListener('pageshow',event=>{if(event.persisted)refreshQuickOnResume();refreshFestivalCountdown();void refreshHeaderAppAction();});window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){quickWasHidden=true;save();}else{if(quickWasHidden){quickWasHidden=false;refreshQuickOnResume();}refreshFestivalCountdown();void refreshHeaderAppAction();void refreshNotifications();}});
 window.addEventListener('storage',e=>{if(e.key===`mt-progress:${data?.id}`){progress=storage.loadSmall(e.key,{});if(normalizeSingleBookmark(data,progress))save();render();}if(e.key==='mt-notifications-read-v1'||e.key==='mt-welcome-installed-v1')updateNotificationBadge();});
+window.addEventListener('online',()=>{if(data)void refreshNotifications();});
 window.addEventListener('offline',()=>toast('オフラインです。端末に保存した台本を使えます。'));
 // Keep the same data object alive: reader/rehearsal components may already hold references.
 function attachSupplement(target,field,result){
@@ -528,6 +535,7 @@ try{
   if(error)throw error;
   data=startup.data;
   loadState();refreshQuickOnLaunch();
+  if(isInstalledPwa())announcements=cachedAnnouncements();
   await render();
   window.setInterval(refreshFestivalCountdown,60_000);
   void refreshNotifications();
