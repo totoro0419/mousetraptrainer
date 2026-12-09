@@ -702,7 +702,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .stick-range input{width:100%;accent-color:var(--accent)}
 @media(max-width:380px){.stick-screen-grid{grid-template-columns:1fr}}
 
-.rehearsal-free .cloze-progress-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:8px 0 0}
+.rehearsal-free .cloze-progress-actions{display:flex;width:100%;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin:8px 0 0}
+.rehearsal-free .cloze-progress-actions[hidden]{display:none}
+.rehearsal-free .cloze-flip-space{display:block;flex:1 1 0;min-width:0;min-height:36px;cursor:pointer}
 .rehearsal-free .cloze-progress-actions .secondary{padding:6px 9px;font-size:11px;min-height:36px;white-space:nowrap;flex:0 1 auto}
 .rehearsal-free .cloze-progress-actions .cloze-line-audio{width:36px;height:36px;flex:0 0 36px;margin:0}
 .rehearsal-free .speech.mine{cursor:pointer}

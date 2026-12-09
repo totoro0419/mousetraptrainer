@@ -128,6 +128,10 @@ test('route integration, modal isolation and dark swipe underlay use shared comp
  assert.match(cloze,/height:to\+'px'/);
  assert.match(cloze,/prefers-reduced-motion: reduce/);
  assert.match(cloze,/actions\.prepend\(audio\)/);
+ assert.match(cloze,/class="cloze-flip-space" aria-hidden="true"/);
+ assert.match(cloze,/actions\.querySelector\('\.cloze-flip-space'\)\.addEventListener\('click',event=>\{\s*event\.stopPropagation\(\);flipCard\(\);/);
+ assert.match(css,/\.rehearsal-free \.cloze-flip-space\{display:block;flex:1 1 0;/);
+ assert.match(css,/\.rehearsal-free \.cloze-progress-actions\[hidden\]\{display:none\}/);
  assert.match(css,/\.rehearsal-free\.cloze-motion\{overflow-anchor:none\}/);
  assert.match(stick,/scroller\.isConnected/);
  assert.match(controller,/mountModal\(/);

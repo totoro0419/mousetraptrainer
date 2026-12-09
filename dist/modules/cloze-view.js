@@ -73,7 +73,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
    ownNodes.push({index:i,node});
    const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content'),flip=node.querySelector('.speech-head');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
-   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
+   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button><span class="cloze-flip-space" aria-hidden="true"></span></div>');
    actions.prepend(audio);toggle.after(actions);
    const masterButton=actions.querySelector('.cloze-mastered');
    masterButton.addEventListener('click',()=>{
@@ -107,6 +107,9 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
    });
    // Text and action buttons keep their own behavior; the rest of the speech flips it.
    const flipCard=()=>setRevealed(!revealed.has(line.id));
+   actions.querySelector('.cloze-flip-space').addEventListener('click',event=>{
+    event.stopPropagation();flipCard();
+   });
    node.addEventListener('click',event=>{
     if(event.target.closest('button,a,input,select,textarea,summary,[contenteditable]'))return;
     flipCard();
