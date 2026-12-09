@@ -64,7 +64,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
   const node=el(`<article class="speech ${mine?'mine':''}" data-id="${esc(line.id)}" data-index="${i}">
   <div class="speech-head"><span class="speaker">${esc(line.speaker)}</span><span class="line-number">${String(line.ordinal).padStart(3,'0')}</span></div>
   ${directionCue(line)}
-  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle${prompt.translated?' translation-hint':''}"${prompt.translated?' lang="ja"':''} aria-expanded="false" aria-label="${esc(prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`)}">${esc(prompt.text)}</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
+  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle"${prompt.translated?' data-translation-hint lang="ja"':''} aria-expanded="false" aria-label="${esc(prompt.translated?`${prompt.text}、セリフ ${line.ordinal} の英文を表示`:`セリフ ${line.ordinal} を表示`)}">${esc(prompt.text)}</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
   </article>`);
   body.append(node);allNodes.push(node);
   node.querySelector('[data-action=direction]')?.addEventListener('click',event=>{event.stopPropagation();showDirection(line);});

@@ -751,7 +751,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 @media(max-width:360px){.reader-top{gap:4px}.reader-heading h1{font-size:16px}.reader-role{max-width:86px}.reader-tools .icon-button{width:33px}}
 
 /* Translation prompts share the cloze interaction, with readable Japanese text. */
-.rehearsal-free .cloze-toggle.translation-hint:not(.is-revealed){
+.rehearsal-free .cloze-toggle[data-translation-hint]:not(.is-revealed){
  color:var(--ink);font-size:var(--font);font-weight:400;line-height:var(--reader-leading);
  white-space:pre-wrap;overflow-wrap:anywhere;
 }
