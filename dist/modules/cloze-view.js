@@ -73,7 +73,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
    ownNodes.push({index:i,node});
    const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
-   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button><button type="button" class="secondary cloze-hide">もう一度隠す</button></div>');
+   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button><button type="button" class="secondary cloze-hide">'+(isTranslation?'和訳に戻す':'もう一度隠す')+'</button></div>');
    actions.prepend(audio);toggle.after(actions);
    const masterButton=actions.querySelector('.cloze-mastered');
    masterButton.addEventListener('click',()=>{
