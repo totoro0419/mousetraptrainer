@@ -1,7 +1,7 @@
 import {sceneName} from './data.js';
 import {practiceRangeLabel} from './practice-scenes.js';
-import {icon,esc,el,toast} from './ui.js';
-import {directionCue,showDirection} from './reader.js';
+import {icon,esc,el,toast,isSheetOpen} from './ui.js';
+import {directionCue,showDirection,showAnalysis} from './reader.js';
 import {bindLinePlayback} from './audio.js';
 import {normalizeClozeResume,nextOwnIndex,previousCueIndex,clozeContextOffset} from './cloze.js';
 
@@ -12,7 +12,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
  const index=normalizeClozeResume(old?.range?.scene===range.scene&&
   old?.range?.from===range.from&&old?.range?.to===range.to?old:null,lines,role);
  let anchor=Math.max(0,Math.min(lines.length-1,savedIndex||index));
- const revealed=new Set(),ownNodes=[],allNodes=[],audioStops=[];
+ const revealed=new Set(),ownNodes=[],allNodes=[],audioStops=[],reviewSync=new Map();
  let disposed=false,scrollTimer=0,highlightTimer=0;
  holder.innerHTML=`<div class="reader-top"><div class="reader-heading">
   <button class="icon-button" data-action="exit" aria-label="練習方法を選び直す">${icon('back')}</button>
@@ -34,15 +34,16 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
   const node=el(`<article class="speech ${mine?'mine':''}" data-id="${esc(line.id)}" data-index="${i}">
   <div class="speech-head"><span class="speaker">${esc(line.speaker)}</span><span class="line-number">${String(line.ordinal).padStart(3,'0')}</span></div>
   ${directionCue(line)}
-  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle" aria-expanded="false" aria-label="セリフ ${line.ordinal} を表示">タップしてセリフを表示</button>`:`<p lang="en" class="speech-text">${esc(line.text)}</p>`}</div>
+  <div class="line-content">${mine?`<button type="button" class="reveal-mask cloze-toggle" aria-expanded="false" aria-label="セリフ ${line.ordinal} を表示">タップしてセリフを表示</button>`:`<button type="button" lang="en" class="speech-text cloze-analysis" aria-haspopup="dialog" aria-label="${esc(line.text)}、セリフの解説を開く">${esc(line.text)}</button>`}</div>
   </article>`);
   body.append(node);allNodes.push(node);
   node.querySelector('[data-action=direction]')?.addEventListener('click',event=>{event.stopPropagation();showDirection(line);});
+  node.querySelector('.cloze-analysis')?.addEventListener('click',()=>showAnalysis(line,ctx));
   if(mine){
    ownNodes.push({index:i,node});
    const toggle=node.querySelector('.cloze-toggle');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
-   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-review">要復習</button><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
+   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-hide">もう一度隠す</button><button type="button" class="secondary cloze-review">要復習</button><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
    toggle.after(audio,actions);
    const reviewButton=actions.querySelector('.cloze-review'),masterButton=actions.querySelector('.cloze-mastered');
    const syncReview=()=>{
@@ -50,7 +51,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
     reviewButton.setAttribute('aria-pressed',String(checked));
     reviewButton.textContent=checked?'要復習を解除':'要復習';
    };
-   syncReview();
+   syncReview();reviewSync.set(line.id,syncReview);
    reviewButton.addEventListener('click',()=>{
     const current=ctx.progress[line.id]||{};
     ctx.setProgress(line.id,{...current,review:!current.review,updatedAt:Date.now()});
@@ -62,10 +63,9 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
    });
    let stopAudio=()=>{};
    audioStops.push(()=>stopAudio());
-   toggle.addEventListener('click',()=>{
+   function setRevealed(show){
     if(disposed)return;
-    if(revealed.has(line.id))revealed.delete(line.id);else revealed.add(line.id);
-    const show=revealed.has(line.id);
+    if(show)revealed.add(line.id);else revealed.delete(line.id);
     toggle.textContent=show?line.text:'タップしてセリフを表示';
     toggle.classList.toggle('is-revealed',show);
     stopAudio();stopAudio=()=>{};
@@ -73,9 +73,15 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
     actions.hidden=!show;
     if(show)stopAudio=bindLinePlayback(audio,{dataset:ctx.data.id,id:line.id,rate:()=>small.rate});
     toggle.setAttribute('aria-expanded',String(show));
-    toggle.setAttribute('aria-label',`セリフ ${line.ordinal} を${show?'隠す':'表示'}`);
+    toggle.setAttribute('aria-label',show?`${line.text}、セリフ ${line.ordinal} の解説を開く`:`セリフ ${line.ordinal} を表示`);
+    if(show)toggle.setAttribute('aria-haspopup','dialog');else toggle.removeAttribute('aria-haspopup');
     anchor=i;persist();
+   }
+   toggle.addEventListener('click',()=>{
+    if(disposed)return;
+    if(revealed.has(line.id))showAnalysis(line,ctx);else setRevealed(true);
    });
+   actions.querySelector('.cloze-hide').addEventListener('click',()=>{setRevealed(false);toggle.focus({preventScroll:true});});
   }
  }
  const isOwn=i=>lines[i]?.speaker===role;
@@ -124,15 +130,18 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
   requestAnimationFrame(()=>jumpTo(anchor,false));
  }
  const keyboard=e=>{
-  if(!holder.isConnected||e.target.closest('input,select,textarea,button,a,[contenteditable]'))return;
+  if(!holder.isConnected||isSheetOpen()||e.target.closest('input,select,textarea,button,a,[contenteditable]'))return;
   if(e.altKey&&e.key==='ArrowDown'){e.preventDefault();jumpMine(1);}
   if(e.altKey&&e.key==='ArrowUp'){e.preventDefault();jumpMine(-1);}
  };
+ const onProgressChange=event=>reviewSync.get(event.detail)?.();
+ window.addEventListener('progresschange',onProgressChange);
  window.addEventListener('keydown',keyboard);
  persist();
  return ()=>{
   persist();disposed=true;clearTimeout(scrollTimer);clearTimeout(highlightTimer);
   window.removeEventListener('keydown',keyboard);
+  window.removeEventListener('progresschange',onProgressChange);
   for(const stop of audioStops)stop();
   ctx.stickTarget?.('cloze',null);
  };

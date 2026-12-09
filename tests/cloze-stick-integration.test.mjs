@@ -112,6 +112,10 @@ test('route integration, modal isolation and dark swipe underlay use shared comp
  assert.match(cloze,/class="reveal-mask cloze-toggle"/);
  assert.match(cloze,/ctx\.stickTarget\?\.\('cloze'/);
  assert.match(cloze,/cloze-line-audio/);
+ assert.match(cloze,/showAnalysis\(line,ctx\)/);
+ assert.match(cloze,/cloze-hide/);
+ assert.match(cloze,/cloze-analysis/);
+ assert.match(cloze,/isSheetOpen\(\)/);
  assert.match(stick,/scroller\.isConnected/);
  assert.match(controller,/mountModal\(/);
  assert.match(ui,/d\.dataset\.stickScreen=stickScreen/);
