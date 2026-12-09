@@ -12,7 +12,7 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
  const index=normalizeClozeResume(old?.range?.scene===range.scene&&
   old?.range?.from===range.from&&old?.range?.to===range.to?old:null,lines,role);
  let anchor=Math.max(0,Math.min(lines.length-1,savedIndex||index));
- const revealed=new Set(),ownNodes=[],allNodes=[],audioStops=[],reviewSync=new Map();
+ const revealed=new Set(),ownNodes=[],allNodes=[],audioStops=[];
  let disposed=false,scrollTimer=0,highlightTimer=0;
  holder.innerHTML=`<div class="reader-top"><div class="reader-heading">
   <button class="icon-button" data-action="exit" aria-label="練習方法を選び直す">${icon('back')}</button>
@@ -71,20 +71,9 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
    ownNodes.push({index:i,node});
    const toggle=node.querySelector('.cloze-toggle'),content=node.querySelector('.line-content');
    const audio=el('<button type="button" class="icon-button line-audio-button cloze-line-audio" aria-label="セリフの音声を再生" hidden>'+icon('audio')+'</button>');
-   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-hide">もう一度隠す</button><button type="button" class="secondary cloze-review">要復習</button><button type="button" class="secondary cloze-mastered">覚えた</button></div>');
+   const actions=el('<div class="button-row cloze-progress-actions" hidden><button type="button" class="secondary cloze-mastered">覚えた</button><button type="button" class="secondary cloze-hide">もう一度隠す</button></div>');
    actions.prepend(audio);toggle.after(actions);
-   const reviewButton=actions.querySelector('.cloze-review'),masterButton=actions.querySelector('.cloze-mastered');
-   const syncReview=()=>{
-    const checked=!!ctx.progress[line.id]?.review;
-    reviewButton.setAttribute('aria-pressed',String(checked));
-    reviewButton.textContent=checked?'要復習を解除':'要復習';
-   };
-   syncReview();reviewSync.set(line.id,syncReview);
-   reviewButton.addEventListener('click',()=>{
-    const current=ctx.progress[line.id]||{};
-    ctx.setProgress(line.id,{...current,review:!current.review,updatedAt:Date.now()});
-    syncReview();
-   });
+   const masterButton=actions.querySelector('.cloze-mastered');
    masterButton.addEventListener('click',()=>{
     const current=ctx.progress[line.id]||{};
     ctx.setProgress(line.id,{...current,level:2,updatedAt:Date.now()});
@@ -164,14 +153,11 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{}){
   if(e.altKey&&e.key==='ArrowDown'){e.preventDefault();jumpMine(1);}
   if(e.altKey&&e.key==='ArrowUp'){e.preventDefault();jumpMine(-1);}
  };
- const onProgressChange=event=>reviewSync.get(event.detail)?.();
- window.addEventListener('progresschange',onProgressChange);
  window.addEventListener('keydown',keyboard);
  persist();
  return ()=>{
   persist();disposed=true;clearTimeout(scrollTimer);clearTimeout(highlightTimer);
   window.removeEventListener('keydown',keyboard);
-  window.removeEventListener('progresschange',onProgressChange);
   for(const [content,animation] of resizing){animation.cancel();content.classList.remove('cloze-resizing');}
   resizing.clear();scroller.classList.remove('cloze-motion');
   for(const stop of audioStops)stop();

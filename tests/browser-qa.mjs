@@ -378,9 +378,10 @@ try{
  const row=await clozeAudio.evaluate(audio=>{
   const toolbar=audio.parentElement,buttons=[...toolbar.querySelectorAll('button')],bounds=toolbar.getBoundingClientRect();
   const rects=buttons.map(b=>b.getBoundingClientRect());
-  return {count:buttons.length,oneRow:rects.every(r=>Math.abs(r.top-rects[0].top)<3),fits:rects.every(r=>r.right<=bounds.right+1)};
+  return {count:buttons.length,oneRow:rects.every(r=>Math.abs(r.top-rects[0].top)<3),fits:rects.every(r=>r.right<=bounds.right+1),mastered:buttons[1]?.classList.contains('cloze-mastered'),hideRight:buttons[2]?.classList.contains('cloze-hide')&&Math.abs(rects[2].right-bounds.right)<2};
  });
- assert.deepEqual(row,{count:4,oneRow:true,fits:true},'audio and all three actions share one compact row');
+ assert.deepEqual(row,{count:3,oneRow:true,fits:true,mastered:true,hideRight:true},'audio and mastery on the left, hide on the far right');
+ assert.equal(await page.locator('.rehearsal-free .cloze-review').count(),0,'no review button in cloze toolbar');
  await clozeAudio.click();
  await page.locator('.cloze-line-audio[data-audio-state="playing"]').waitFor({timeout:12000});
  await clozeAudio.click();
