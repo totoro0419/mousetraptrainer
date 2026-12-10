@@ -1,6 +1,6 @@
 import {normalizeBundle} from './data.js';
 
-export const BUNDLED_SCRIPT={id:'mousetrap-private',revision:'2026-11-05-dictionary-300-more-directions-ja-450',url:'./data/mousetrap.json',lines:1164};
+export const BUNDLED_SCRIPT={id:'mousetrap-private',revision:'2026-12-11-dictionary-uk-ipa-v1',url:'./data/mousetrap.json',lines:1164};
 
 
 // Extra glossaries supplement, never overwrite, the 578 original dictionary entries.
@@ -30,6 +30,19 @@ export function mergeDictionaryEntries(data,packages){
  return {...data,dictionary};
 }
 
+export const PRONUNCIATION_URL='./data/dictionary-pronunciation.uk.json';
+export function mergePronunciations(data,pkg){
+ const entries=pkg?.entries,dictionary=data.dictionary;
+ if(pkg?.version!==1||pkg.locale!=='en-GB'||!entries||typeof entries!=='object'||Array.isArray(entries)||!dictionary||Object.keys(entries).length!==Object.keys(dictionary).length)throw Error('発音記号データの形式が正しくありません。');
+ const updated={};
+ for(const [key,value] of Object.entries(dictionary)){
+  const ipa=Object.hasOwn(entries,key)?entries[key]:null;
+  if(typeof ipa!=='string'||!/^\/[^/]+\/(?:・\/[^/]+\/)*$/u.test(ipa))throw Error('発音記号の不足または形式不正: '+key);
+  updated[key]={...value,ipa};
+ }
+ return {...data,dictionary:updated};
+}
+
 // Keep stable script/line IDs: learning records and recordings use those keys.
 // Old sample selections migrate to the actual script; no sample is shipped.
 export async function loadStartupScript(storage,fetchJSON){
@@ -42,8 +55,8 @@ export async function loadStartupScript(storage,fetchJSON){
  const entries=[];
  if(revision!==spec.revision||!bundled){
   try{
-   const [raw,...additions]=await Promise.all([fetchJSON(spec.url),...DICTIONARY_ADDONS.map(url=>fetchJSON(url))]);
-   const next=mergeDictionaryEntries(normalizeBundle(raw),additions);
+   const [raw,pronunciation,...additions]=await Promise.all([fetchJSON(spec.url),fetchJSON(PRONUNCIATION_URL),...DICTIONARY_ADDONS.map(url=>fetchJSON(url))]);
+   const next=mergePronunciations(mergeDictionaryEntries(normalizeBundle(raw),additions),pronunciation);
    if(Object.keys(next.dictionary).length<1721)throw Error('追加辞書の必要項目が不足しています。');
    if(next.id!==spec.id||next.sample||next.lines.length!==spec.lines||next.warnings.length)throw Error('収録台本の対応を確認できません。');
    bundled=next;

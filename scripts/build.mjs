@@ -2,7 +2,7 @@ import {readFile,readdir,stat,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {normalizeBundle} from '../dist/modules/data.js';
-import {DICTIONARY_ADDONS,mergeDictionaryEntries} from '../dist/modules/bundled.js';
+import {DICTIONARY_ADDONS,mergeDictionaryEntries,PRONUNCIATION_URL,mergePronunciations} from '../dist/modules/bundled.js';
 import {inspect} from './validate-dramaturgy.mjs';
 import {DRAMATURGY,scriptFingerprint,fingerprint} from '../dist/modules/dramaturgy.js';
 async function walk(dir){for(const name of await readdir(dir)){const p=`${dir}/${name}`;if((await stat(p)).isDirectory())await walk(p);else if(name.endsWith('.js'))execFileSync(process.execPath,['--check',p]);}}
@@ -12,6 +12,9 @@ const production=normalizeBundle(JSON.parse(await readFile('dist/data/mousetrap.
 const addons=await Promise.all(DICTIONARY_ADDONS.map(async url=>JSON.parse(await readFile('dist/'+url.slice(2),'utf8'))));
 const withPrevious=mergeDictionaryEntries(production,addons.slice(0,2));
 const withNext=mergeDictionaryEntries(production,addons);
+const pronunciation=JSON.parse(await readFile('dist/'+PRONUNCIATION_URL.slice(2),'utf8'));
+const pronounced=mergePronunciations(withNext,pronunciation);
+if(Object.keys(pronounced.dictionary).length!==1721||Object.values(pronounced.dictionary).some(v=>!v.ipa))throw Error('UK IPA coverage must be 1,721 entries.');
 const newKeys=addons.slice(2).flatMap(pkg=>Object.keys(pkg.entries));
 if(Object.keys(withPrevious.dictionary).length!==1421||newKeys.length!==300||new Set(newKeys).size!==300||Object.keys(withNext.dictionary).length!==1721)throw Error('Dictionary expansion must have exactly 300 distinct new entries (1,721 total).');
 for(const key of newKeys){

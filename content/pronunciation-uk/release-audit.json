@@ -1,0 +1,2877 @@
+{
+  "version": 1,
+  "baseline": "cfc12e3626fd47feb091f00495be4a3d97887f92",
+  "targetBlob": "7bcfeb383be5408dc7cc98be06f888b5eede9fb8",
+  "draftBlobs": [
+    "34eef0377c09cdaa7b900719ff29ee9600d6a04c",
+    "c91f3e96719f2217f2e6f0b71ac4f491a19ea01f"
+  ],
+  "comparisonSource": {
+    "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/en_UK.txt",
+    "sha": "f33a9d08cba10e434e20b0a6d417857e11680030",
+    "method": "Approximate segment comparison only, ignoring stress, length and some vowel variants; no IPA copied from comparison source."
+  },
+  "stats": {
+    "total": 1721,
+    "words": 1408,
+    "expressions": 313,
+    "edits": 44,
+    "approximateMatches": 1210,
+    "differences": 100,
+    "noIndependentEntry": 98,
+    "individuallyCertified": 0
+  },
+  "edits": [
+    {
+      "key": "anyone",
+      "before": "/ˈenɪwən/",
+      "after": "/ˈeniwʌn/"
+    },
+    {
+      "key": "apparently",
+      "before": "/əˈpeərəntli/",
+      "after": "/əˈpærəntli/"
+    },
+    {
+      "key": "as to",
+      "before": "/əz tə/",
+      "after": "/æz tə/"
+    },
+    {
+      "key": "business",
+      "before": "/ˈbɪznɪs/",
+      "after": "/ˈbɪznəs/"
+    },
+    {
+      "key": "coincidence",
+      "before": "/kəʊˈɪnsɪdɪns/",
+      "after": "/kəʊˈɪnsɪdəns/"
+    },
+    {
+      "key": "definitely",
+      "before": "/ˈdefɪnɪtli/",
+      "after": "/ˈdefɪnətli/"
+    },
+    {
+      "key": "deliberately",
+      "before": "/dɪˈlɪbrɪtli/",
+      "after": "/dɪˈlɪbərətli/"
+    },
+    {
+      "key": "doth",
+      "before": "/duːθ/",
+      "after": "/dʌθ/"
+    },
+    {
+      "key": "especially",
+      "before": "/ɪˈspeʃli/",
+      "after": "/ɪˈspeʃəli/"
+    },
+    {
+      "key": "extraordinary",
+      "before": "/ɪkˈstrɔːdənəri/",
+      "after": "/ɪkˈstrɔːdɪnəri/"
+    },
+    {
+      "key": "families",
+      "before": "/ˈfæmliz/",
+      "after": "/ˈfæməliz/"
+    },
+    {
+      "key": "family",
+      "before": "/ˈfæmli/",
+      "after": "/ˈfæməli/"
+    },
+    {
+      "key": "foreign",
+      "before": "/ˈfɒrɪn/",
+      "after": "/ˈfɒrən/"
+    },
+    {
+      "key": "foreigner",
+      "before": "/ˈfɒrɪnə/",
+      "after": "/ˈfɒrənə/"
+    },
+    {
+      "key": "fortune",
+      "before": "/ˈfɔːtʃən/",
+      "after": "/ˈfɔːtʃuːn/"
+    },
+    {
+      "key": "goodness",
+      "before": "/ˈɡʊdnɪs/",
+      "after": "/ˈɡʊdnəs/"
+    },
+    {
+      "key": "gradually",
+      "before": "/ˈɡrædjʊli/",
+      "after": "/ˈɡrædʒuəli/"
+    },
+    {
+      "key": "impossible",
+      "before": "/ɪmˈpɒsɪbəl/",
+      "after": "/ɪmˈpɒsəbl/"
+    },
+    {
+      "key": "interest",
+      "before": "/ˈɪntrɪst/",
+      "after": "/ˈɪntrəst/"
+    },
+    {
+      "key": "interesting",
+      "before": "/ˈɪntrɪstɪŋ/",
+      "after": "/ˈɪntrəstɪŋ/"
+    },
+    {
+      "key": "knowledgeable",
+      "before": "/ˈnɒlɪdʒɪbəl/",
+      "after": "/ˈnɒlɪdʒəbl/"
+    },
+    {
+      "key": "middle-aged",
+      "before": "/ˈmɪdəleɪdʒd/",
+      "after": "/ˌmɪdlˈeɪdʒd/"
+    },
+    {
+      "key": "natural",
+      "before": "/ˈnætʃrəl/",
+      "after": "/ˈnætʃərəl/"
+    },
+    {
+      "key": "naturally",
+      "before": "/ˈnætʃrəli/",
+      "after": "/ˈnætʃərəli/"
+    },
+    {
+      "key": "needn't",
+      "before": "/ˈniːdənt/",
+      "after": "/ˈniːdnt/"
+    },
+    {
+      "key": "oughtn't",
+      "before": "/ˈɔːtənt/",
+      "after": "/ˈɔːtnt/"
+    },
+    {
+      "key": "peculiar",
+      "before": "/pɪˈkjuːljə/",
+      "after": "/pɪˈkjuːliə/"
+    },
+    {
+      "key": "portrait",
+      "before": "/ˈpɔːtrət/",
+      "after": "/ˈpɔːtreɪt/"
+    },
+    {
+      "key": "possible",
+      "before": "/ˈpɒsɪbəl/",
+      "after": "/ˈpɒsəbl/"
+    },
+    {
+      "key": "possibly",
+      "before": "/ˈpɒsɪbli/",
+      "after": "/ˈpɒsəbli/"
+    },
+    {
+      "key": "private",
+      "before": "/ˈpraɪvɪt/",
+      "after": "/ˈpraɪvət/"
+    },
+    {
+      "key": "read",
+      "before": "/riːd/",
+      "after": "/riːd/・/red/"
+    },
+    {
+      "key": "reconstruction of the crime",
+      "before": "/ˌriːkənˌstrʌkʃən əv ðə ˈkraɪm/",
+      "after": "/ˌriːkənˈstrʌkʃən əv ðə ˌkraɪm/"
+    },
+    {
+      "key": "research",
+      "before": "/rɪˈsɜːtʃ/",
+      "after": "/rɪˈsɜːtʃ/・/ˈriːsɜːtʃ/"
+    },
+    {
+      "key": "responsible",
+      "before": "/rɪˈspɒnsɪbəl/",
+      "after": "/rɪˈspɒnsəbl/"
+    },
+    {
+      "key": "sensible",
+      "before": "/ˈsensɪbəl/",
+      "after": "/ˈsensəbl/"
+    },
+    {
+      "key": "suspect",
+      "before": "/səˈspekt/",
+      "after": "/ˈsʌspekt/・/səˈspekt/"
+    },
+    {
+      "key": "take every eventuality into account",
+      "before": "/ˌteɪk ˌevri ɪˌventʃuˌæləti ɪntə əˈkaʊnt/",
+      "after": "/ˌteɪk ˌevri ɪˌventʃuˈæləti ɪntə əˈkaʊnt/"
+    },
+    {
+      "key": "terrible",
+      "before": "/ˈterɪbəl/",
+      "after": "/ˈterəbl/"
+    },
+    {
+      "key": "terribly",
+      "before": "/ˈterɪbli/",
+      "after": "/ˈterəbli/"
+    },
+    {
+      "key": "unfortunate",
+      "before": "/ʌnˈfɔːtʃənɪt/",
+      "after": "/ʌnˈfɔːtʃənət/"
+    },
+    {
+      "key": "unfortunately",
+      "before": "/ʌnˈfɔːtʃənɪtli/",
+      "after": "/ʌnˈfɔːtʃənətli/"
+    },
+    {
+      "key": "wireless",
+      "before": "/ˈwaɪəlɪs/",
+      "after": "/ˈwaɪələs/"
+    },
+    {
+      "key": "youngest",
+      "before": "/ˈjʌŋɡɪst/",
+      "after": "/ˈjʌŋɡəst/"
+    }
+  ],
+  "review": [
+    {
+      "key": "abc",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "abnormal",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "abuse",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "acquainted",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "address",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "admirable",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "advance",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "advertisement",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "advisable",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "affect",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "afternoon",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "aga",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "again",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "always",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "amateur",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "amateurish",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "amenity",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "amour",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "amusing",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "antiquarian",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "anxious",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "anyone",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "association",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "assorted",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "assure",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "barrister",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "beastly",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "bedrock",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "benares",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "berkshire",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "bilk",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "blizzard",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "bogged",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "boorish",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "bournemouth",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "brilliant",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "brr",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "bullying",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "bygone",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "carpet",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "carving",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "casual",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "cellars",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "charge",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "chestnut",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "chicken",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "chickens",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "chilblain",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "childish",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "chintz",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "circumstance",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "civilization",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "civilly",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "cloakroom",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "co-operation",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "coalscuttle",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "coalscuttles",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "comfortable",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "compliment",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "concoct",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "conveniently",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "cornbeef",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "crammed",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "cruel",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "crypt",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "cunning",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "curious",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "daresay",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "darkish",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "deliberately",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "deliciously",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "departures",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "desert",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "deserter",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "desertion",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "dickens",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "different",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "directions",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "disappoint",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "disaster",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "discreet",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "disguised",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "dishonest",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "dishonourable",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "distressing",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ditto",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "dogged",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "downstairs",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "drawing",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "dresser",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "drifts",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "edinburgh",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "educated",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "either",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "eldest",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "embarrass",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "enchanting",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "engaged",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "engagement",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "englishwoman",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "enjoy",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "enquiries",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "enquiry",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ensure",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "entirely",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "er",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "especially",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "etcetera",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "european",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "evening",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "exactly",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "examine",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "example",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "exciting",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "excuse",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "expect",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "experience",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "extension",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "extraordinary",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "extremely",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "false",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "families",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "family",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "fantastic",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "far-fetched",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fault",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "favourite",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "feminine",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "figs",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "file",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "financial",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "fingerprint",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fingerprints",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "firsthand",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fishy",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "flowers",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "forged",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fortunately",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fortune",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "fourposter",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "france",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "frightening",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "frightfully",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "fugitive",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "general",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "gibraltar",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "governess",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "gradually",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "guineas",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "h'm",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "habitation",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hallway",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hampstead",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "handsome",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "haphazard",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hardboiled",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hatter",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hearty",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "heavenly",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "helpless",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hesitate",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hist",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "history",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "homicidal",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hooey",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hostess",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "house",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "hullo",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "humbug",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "humph",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "husband",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ice-bound",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "icebound",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ill-mannered",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ill-treat",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "impassable",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "imperative",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "impertinence",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "implicitly",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "impossible",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "impress",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "impressions",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inconvenience",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inconvenient",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inconveniently",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "indeterminate",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "indian",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inexperienced",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inquisition",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "inside",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "inspiration",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "instinct",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "interest",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "interesting",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "interrogate",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "invite",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "irritating",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "japs",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "jeunesse",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "job",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "just",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "kensington",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "kindling",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "knightsbridge",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "knowledgeable",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "leamington",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "lightish",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "live",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "livers",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "lower",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "macabre",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "madame",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "madman",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "magistrate",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "mahogany",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "majorca",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "maniac",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "mayn't",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "melodramatic",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "memsahibish",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "mentality",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "middle-aged",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "milkman",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "minced",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "minute",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "misapprehension",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "monastery",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "monstrous",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "mother",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "motorists",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "mr",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "mrs",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "muffler",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "mugs",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "murderess",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "natural",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "naturally",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "needn't",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "nervy",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "nests",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "netting",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "neurotic",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "nice",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "nobody",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "nonsense",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "numbed",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "nylons",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "objection",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "offhand",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "often",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "omelette",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "once",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "oughtn't",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "out-of-doors",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "out-of-the-way",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "outside",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "overcoat",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "overturned",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "paddington",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "painters",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "particulars",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "perfect",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "perfectly",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "permanency",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "persecution",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "plummy",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "pneumonia",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "politics",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "poor",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "portrait",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "possibilities",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "possible",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "practically",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "prayer",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "predicament",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "prefab",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "present",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "prolific",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "pure",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "put",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "quarrels",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "quite",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ragged",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "rasher",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "read",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "real",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "realize",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "reassure",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "recognize",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "record",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "reference",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "references",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "reinforcement",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "release",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "report",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "reproach",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "research",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "reserve",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "respectability",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "responsibilities",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "responsible",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "return",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "revolver",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "rhymes",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "ritz",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "robber",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "roof",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "sadistic",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "satisfactory",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "schizophrenic",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "scrooge",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "securely",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "sedative",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "sensible",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "several",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "shan't",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "shan’t",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "shivering",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "shrewd",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "sideboard",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "signature",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "singularly",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "skidding",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "skis",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "sleuth",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "smeared",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "snick",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "snowdrift",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "somebody",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "sometimes",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "spanish",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "spinach",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "spiv",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "stagger",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "starvation",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "stewed",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "stockbroker",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "strangle",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "stupendous",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "surmise",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "suspect",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "sweeper",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "swiss",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tabbies",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tactless",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tendencies",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "terrible",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "terrifically",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "themselves",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "thereabouts",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "thickly",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "thimble",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tinpot",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "today",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "toughest",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tour",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "trapdoor",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "twerp",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "tête-à-tête",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": true
+    },
+    {
+      "key": "unbalanced",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "undesirable",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "unexpected",
+      "comparison": "difference",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "unfinished",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "unhappiness",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "upset",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "upstairs",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "use",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "vicinity",
+      "comparison": "difference",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "wear",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "well-stoked",
+      "comparison": "not-found",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "whacking",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "wind",
+      "comparison": "not-found",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "wretched",
+      "comparison": "approximate-segment-match",
+      "manualDraft": true,
+      "multipleSource": false,
+      "specialReading": false
+    },
+    {
+      "key": "year",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    },
+    {
+      "key": "yesterday",
+      "comparison": "approximate-segment-match",
+      "manualDraft": false,
+      "multipleSource": true,
+      "specialReading": false
+    }
+  ],
+  "limitations": [
+    "No complete independent human phonetic verification; phrase stress, proper names, heteronyms and remaining comparison differences need further review.",
+    "The published data intentionally uses broad IPA rather than machine phonetic transcription."
+  ]
+}
