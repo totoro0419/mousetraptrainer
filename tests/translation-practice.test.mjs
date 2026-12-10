@@ -22,3 +22,13 @@ test('translation mode is selectable and has its own resume key',async()=>{
  assert.ok(view.includes('small.sessions?.[mode]'));
  assert.ok(app.includes("['cloze','translation','audio'].includes(mode)"));
 });
+
+test('fresh practice starts at top while explicit resume restores its anchor',async()=>{
+ const chooser=await readFile(new URL('../dist/modules/rehearsal.js',import.meta.url),'utf8');
+ const view=await readFile(new URL('../dist/modules/cloze-view.js',import.meta.url),'utf8');
+ assert.match(chooser,/start\(mode,range,lines,null\)/);
+ assert.match(chooser,/start\(b\.dataset\.resume,s\.range,lines,Math\.max\(0,lines\.findIndex/);
+ assert.match(view,/const resuming=savedIndex!==null;/);
+ assert.match(view,/let anchor=resuming\?[^;]+:0;/);
+ assert.match(view,/if\(resuming&&anchor>0&&isOwn\(anchor\)[^\n]*\{\s*requestAnimationFrame\([^\n]+\);\s*\}else\{\s*scroller\.scrollTop=0;/);
+});

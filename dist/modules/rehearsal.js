@@ -30,7 +30,7 @@ export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;le
    try{
     const lines=selectRange(data,range);
     if(fromSheet)closeSheet({immediate:true});
-    start(mode,range,lines,0);
+    start(mode,range,lines,null);
    }catch(err){errorTarget.innerHTML=`<p class="notice error" role="alert" style="margin-top:14px">${esc(err.message)}</p>`;}
   }
   function choosePracticeMode(part){
@@ -43,7 +43,7 @@ export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;le
  holder.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>{const s=small.sessions[b.dataset.resume];try{const lines=selectRange(data,s.range);start(b.dataset.resume,s.range,lines,Math.max(0,lines.findIndex(l=>l.id===s.lineId)));}catch(err){toast('前回の範囲を復元できません。範囲を選び直してください。');}});
  enhanceSelects(holder);
  }
- function start(mode,range,lines,index){cleanup();player.stop();if(mode==='cloze'||mode==='translation'){cleanup=mountCloze(holder,ctx,lines,range,index,chooser,mode);return;}let state=createSession(lines,small.role,mode,index),epoch=0,playingError='',revealed=new Set(),lineNodes=[],scroller,body,controls,stage,answerAudioId=null,answerAudioCleanup=()=>{};
+ function start(mode,range,lines,index){cleanup();player.stop();if(mode==='cloze'||mode==='translation'){cleanup=mountCloze(holder,ctx,lines,range,index,chooser,mode);return;}let state=createSession(lines,small.role,mode,index??0),epoch=0,playingError='',revealed=new Set(),lineNodes=[],scroller,body,controls,stage,answerAudioId=null,answerAudioCleanup=()=>{};
  active={mode,range};const persist=()=>{small.sessions||={};if(state.phase==='complete')delete small.sessions[mode];else small.sessions[mode]={role:small.role,range,index:state.index,lineId:lines[state.index].id};save();};
  holder.innerHTML=`<div class="reader-top"><div class="reader-heading"><button class="icon-button" data-action="exit" aria-label="練習方法を選び直す">${icon('back')}</button><div><h1>${mode==='translation'?'和訳練習':mode==='cloze'?'穴埋め練習':'音声練習'}</h1><span class="practice-current-label">${esc(small.role)} · ${esc(practiceRangeLabel(range,sceneName(range.scene)))}</span></div></div><div class="session-heading-actions"><button type="button" class="icon-button line-audio-button" data-action="answer-audio" aria-label="セリフの音声を再生" hidden>${icon('audio')}</button><span class="reader-count" id="session-counter"></span></div></div><div class="session-progress" role="progressbar" aria-label="練習の進捗" aria-valuemin="0" aria-valuemax="${lines.length}" aria-valuenow="0"><span></span></div>`;
  if(mode==='cloze'){scroller=el('<div class="page-scroll rehearsal" tabindex="0" aria-label="穴埋め練習"></div>');body=el('<div class="script-body"></div>');body.style.setProperty('--font',small.font+'px');body.style.setProperty('--reader-leading',small.leading);scroller.append(body);holder.append(scroller);

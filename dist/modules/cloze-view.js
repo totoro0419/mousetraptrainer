@@ -6,13 +6,14 @@ import {bindLinePlayback} from './audio.js';
 import {normalizeClozeResume,nextOwnIndex,previousCueIndex,clozeContextOffset,clozePrompt} from './cloze.js';
 
 // Cloze is a free-reading surface, not a single-question session.
-export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mode='cloze'){
+export function mountCloze(holder,ctx,lines,range,savedIndex=null,onExit=()=>{},mode='cloze'){
  const {small,save}=ctx,role=small.role;
  const old=small.sessions?.[mode];
  const isTranslation=mode==='translation',title=isTranslation?'和訳練習':'穴埋め練習';
  const index=normalizeClozeResume(old?.range?.scene===range.scene&&
   old?.range?.from===range.from&&old?.range?.to===range.to?old:null,lines,role);
- let anchor=Math.max(0,Math.min(lines.length-1,savedIndex||index));
+ const resuming=savedIndex!==null;
+ let anchor=resuming?Math.max(0,Math.min(lines.length-1,savedIndex||index)):0;
  const revealed=new Set(),ownNodes=[],allNodes=[],audioStops=[];
  let disposed=false,scrollTimer=0,highlightTimer=0;
  holder.innerHTML=`<div class="reader-top"><div class="reader-heading">
@@ -161,8 +162,10 @@ export function mountCloze(holder,ctx,lines,range,savedIndex=0,onExit=()=>{},mod
  holder.querySelector('[data-action="exit"]').addEventListener('click',()=>{persist();onExit();});
  ctx.stickTarget?.('cloze',scroller,jumpMine,()=>clearTimeout(scrollTimer));
  // Resume from the last visible dialogue without changing any reveal state.
- if(old?.role===role&&old?.range?.scene===range.scene){
-  requestAnimationFrame(()=>jumpTo(anchor,false));
+ if(resuming&&anchor>0&&isOwn(anchor)&&old?.role===role&&old?.range?.scene===range.scene){
+  requestAnimationFrame(()=>{if(!disposed)jumpTo(anchor,false);});
+ }else{
+  scroller.scrollTop=0;
  }
  const keyboard=e=>{
   if(!holder.isConnected||isSheetOpen()||e.target.closest('input,select,textarea,button,a,[contenteditable]'))return;
