@@ -42,5 +42,6 @@ test('intentional motion covers entrances, press states, sheet snap and reduced-
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(ui,/const settle=dy=>/);
  assert.match(ui,/duration:210/);
- assert.match(ui,/if\(action==='dismiss'\)animateSheetDismiss/);
+ assert.match(ui,/if\(action==='dismiss'\)\{if\(onDismiss\)dismiss\(\);else animateSheetDismiss\(d,dy\);\}/);
+ assert.match(ui,/const dismiss=\(\)=>onDismiss\?onDismiss\(\):closeSheet\(\)/);
 });
