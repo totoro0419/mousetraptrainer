@@ -21,7 +21,9 @@ test('design v2: full width script, hairline and clickable word indicator',()=>{
  assert.match(css,/\.speech[^{}]*\{[^}]*border-bottom:1px solid var\(--line\)/i);
  assert.match(css,/\.word,\.word\.phrase[^{}]*\{[^}]*dotted/i);
  assert.match(reader,/className='word'/);
- assert.match(reader,/if\(hasMeaning\)/);
+ assert.match(reader,/for\(const token of dictionaryTokens\(line,ctx\.data\)\)\{\s*if\(token\.hasMeaning\)/);
+ assert.match(reader,/hasMeaning:!!\(plain\(token\.entry\?\.meaning\)\.trim\(\)\|\|plain\(d\?\.coreMeaning\)\.trim\(\)\|\|plain\(d\?\.contextMeaning\)\.trim\(\)\)/);
+ assert.match(reader,/else paragraph\.append\(document\.createTextNode\(token\.text\)\)/);
  assert.doesNotMatch(reader,/YOU<\/span>|role-monogram/);
 });
 
