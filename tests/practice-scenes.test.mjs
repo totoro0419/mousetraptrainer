@@ -86,3 +86,16 @@ test('modified and sample scripts cannot accidentally inherit production scene o
  assert.equal(hasPracticeSource(other),false);
  assert.deepEqual(getPracticeParts(other,'MOLLIE'),[]);
 });
+
+test('all 40 practice scenes show audited printed page ranges',()=>{
+ const parts=getPracticeParts(data,'MOLLIE');
+ const expected=[[1,3],[3,6],[6,9],[9,10],[10,13],[13,14],[14,15],[15,16],[17,19],[19,20],[20,22],[22,23],[23,25],[25,26],[26,28],[28,30],[30,32],[32,34],[34,35],[35,37],[37,39],[39,41],[41,43],[43,45],[45,47],[47,49],[49,50],[50,52],[53,54],[55,57],[57,58],[58,62],[62,65],[65,67],[67,69],[69,72],[72,74],[74,78],[78,80],[80,83]];
+ assert.deepEqual(parts.map(p=>[p.pageStart,p.pageEnd]),expected);
+ const html=practicePickerMarkup(parts,{});
+ for(const p of parts){
+  assert.ok(p.pageStart>=1&&p.pageEnd<=83&&p.pageStart<=p.pageEnd);
+  const row=html.split('data-practice-id="'+p.id+'"')[1].split('</button>')[0];
+  assert.ok(row.includes('p.'+p.pageStart+'–'+p.pageEnd+' · '));
+  assert.ok(row.includes('台本 p.'+p.pageStart+'–'+p.pageEnd));
+ }
+});
