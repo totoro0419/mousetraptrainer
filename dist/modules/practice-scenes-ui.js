@@ -29,3 +29,20 @@ export function practicePickerMarkup(parts,range){
   }).join('')}
  </section>`;
 }
+
+export const GROUP_COLORS=['#2563eb','#087f5b','#b45309','#9333ea','#be185d','#087e8b','#76551e','#64748b','#a23a34'];
+export function groupSearchMarkup(roles,state){
+ return `<section class="group-search" aria-label="シーン検索"><div class="practice-picker-heading"><h2>シーン検索</h2><p>集まったメンバーで練習できる区間を探す</p></div>
+ <div class="group-role-grid" role="group" aria-label="参加する役">${roles.map((role,i)=>`<button type="button" class="group-role" data-group-role="${i}" aria-pressed="${state.roles.includes(role)}" style="--role-color:${GROUP_COLORS[i%GROUP_COLORS.length]}"><span aria-hidden="true" class="group-dot"></span>${esc(role)}</button>`).join('')}</div>
+ <div class="group-search-options"><div class="group-mode" role="group" aria-label="検索条件"><button type="button" data-group-mode="exact" aria-pressed="${!state.allowOthers}">選んだ役のみ</button><button type="button" data-group-mode="flex" aria-pressed="${!!state.allowOthers}">他の役も許容</button></div><label class="group-sort">並び順<select data-group-sort><option value="score" ${state.sort==='score'?'selected':''}>練習適性順</option><option value="script" ${state.sort==='script'?'selected':''}>台本順</option><option value="length" ${state.sort==='length'?'selected':''}>セリフ数順</option></select></label></div>
+ <p class="subtle group-search-count" aria-live="polite"></p><div data-group-results></div></section>`;
+}
+export function groupResultMarkup(p,roles,partial=false){
+ const duration=p.seconds<60?'約'+p.seconds+'秒':'約'+Math.ceil(p.seconds/60)+'分';
+ const color=r=>GROUP_COLORS[roles.indexOf(r)%GROUP_COLORS.length]||'#64748b';
+ return `<button type="button" class="group-result" data-group-result="${esc(p.id)}"><span class="group-result-head"><strong>${esc(p.title)}</strong><small>${esc(p.sceneTitle)} · ${p.from}–${p.to}番${p.pages?' · p.'+p.pages.join('–')+'（目安）':''}</small></span>
+ <span class="group-result-meta">${p.length}セリフ · ${duration} · ${p.covered}/${p.byRole.length}人に出番</span>
+ <span class="group-meter" aria-hidden="true">${p.byRole.filter(r=>r.count).map(r=>`<i style="flex:${r.count};background:${color(r.role)}"></i>`).join('')}${p.otherCount?`<i style="flex:${p.otherCount};background:var(--muted)"></i>`:''}</span>
+ <span class="group-counts">${p.byRole.map(r=>`<span style="--role-color:${color(r.role)}"><i class="group-dot"></i>${esc(r.role)} ${r.count}件</span>`).join('')}</span>
+ <span class="group-result-note">${partial?'一部の役のみ':p.otherCount?'不在の役 '+p.otherCount+'件：'+p.others.map(r=>esc(r.role)+' '+r.count+'件').join('、'):'選んだ役だけで練習可能'}</span></button>`;
+}

@@ -43,3 +43,58 @@ export function getPracticeParts(data,role,progress={}){
    memorizedPercent:mine.length?Math.round(mastered/mine.length*100):0};
  });
 }
+
+/* Group rehearsal: ranges are scene-local, 1-based, inclusive. Never change personal role. */
+export function searchPracticeScenes(data, roles, {allowOthers=false,sort='score'}={}){
+ const available=new Set(data.lines.map(l=>l.speaker));
+ const selected=[...new Set(roles)].filter(r=>available.has(r));
+ if(!selected.length)return {matches:[],partial:[]};
+ const wanted=new Set(selected),production=hasPracticeSource(data),matches=[],partial=[];
+ let offset=0;
+ for(const scene of data.scenes){
+  const lines=data.lines.filter(l=>l.scene===scene.id),n=lines.length;
+  const words=lines.map(l=>(l.text.match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g)||[]).length);
+  const prefix=[0];words.forEach(w=>prefix.push(prefix.at(-1)+w));
+  const flags=lines.map(l=>wanted.has(l.speaker));
+  const exact=[];
+  for(let a=0;a<n;){
+   if(!flags[a]){a++;continue;}
+   let b=a+1;while(b<n&&flags[b])b++;
+   exact.push([a,b]);a=b;
+  }
+  const make=(a,b)=>{
+   const counts=new Map(selected.map(r=>[r,0])),others=new Map();let switches=0,previous=null;
+   for(let i=a;i<b;i++){const r=lines[i].speaker;if(wanted.has(r)){counts.set(r,counts.get(r)+1);if(previous!==null&&r!==previous)switches++;previous=r;}else{others.set(r,(others.get(r)||0)+1);previous=null;}}
+   const byRole=selected.map(role=>({role,count:counts.get(role)})),covered=byRole.filter(r=>r.count>0).length;
+   const length=b-a,otherCount=[...others.values()].reduce((x,y)=>x+y,0),ownCount=length-otherCount;
+   const parts=production?PRACTICE_SCENES.filter(p=>p.start<=offset+b&&p.end>=offset+a+1):[];
+   const title=parts.length===1?parts[0].title:parts.length?parts[0].title+' ～ '+parts.at(-1).title:scene.title;
+   const min=Math.min(...byRole.map(r=>r.count)),balance=min/(ownCount/selected.length||1);
+   const score=100*covered/selected.length+25*balance+12*Math.log2(1+min)+8*Math.log2(1+switches)+3*Math.log2(1+ownCount)-100*otherCount/length;
+   return {id:scene.id+':'+(a+1)+'-'+b,scene:scene.id,sceneTitle:scene.title,from:a+1,to:b,order:offset+a,title,
+    pages:parts.length?[parts[0].pageStart,parts.at(-1).pageEnd]:null,
+    byRole,others:[...others].map(([role,count])=>({role,count})),covered,length,otherCount,ownCount,switches,score,seconds:Math.max(1,Math.ceil((prefix[b]-prefix[a])*60/120+length*.6))};
+  };
+  for(const [a,b] of exact){const p=make(a,b);if(p.covered===selected.length)matches.push(p);else partial.push(p);}
+  if(allowOthers){
+   // Consider bounded contiguous windows, with <=25% outside lines and <=3 consecutive outside turns.
+   // Keep the longest qualifying end for each start, then remove contained mixed windows.
+   const mixed=[];
+   for(let a=0;a<n;a++){
+    if(!flags[a])continue;
+    const seen=new Set();let outside=0,gap=0,best=-1;
+    for(let b=a;b<Math.min(n,a+120);b++){
+     if(flags[b]){seen.add(lines[b].speaker);gap=0;}else{outside++;gap++;if(gap>3)break;}
+     if(flags[b]&&outside>0&&seen.size===selected.length&&outside*4<=b-a+1)best=b+1;
+    }
+    if(best>0)mixed.push([a,best]);
+   }
+   let furthest=-1;
+   for(const [a,b] of mixed){if(b<=furthest)continue;furthest=b;matches.push(make(a,b));}
+  }
+  offset+=n;
+ }
+ const compare=(a,b)=>sort==='script'?a.order-b.order||a.to-b.to:sort==='length'?b.length-a.length||a.order-b.order:b.score-a.score||a.order-b.order;
+ matches.sort(compare);partial.sort((a,b)=>b.covered-a.covered||compare(a,b));
+ return {matches,partial:matches.length?[]:partial};
+}
