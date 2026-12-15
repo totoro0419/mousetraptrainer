@@ -9,7 +9,7 @@ import {practicePickerMarkup,groupSearchMarkup,groupResultMarkup,GROUP_COLORS} f
 function modeOptionsMarkup(attribute='data-mode'){return `<div class="mode-options"><button class="mode-option" ${attribute}="translation">${icon('type')}<span><strong>和訳練習</strong><small>日本語訳をヒントにセリフを思い出す練習をします。</small></span>${icon('chevron')}</button><button class="mode-option" ${attribute}="cloze">${icon('book')}<span><strong>穴埋め練習</strong><small>セリフを隠して、思い出す練習をします。</small></span>${icon('chevron')}</button><button class="mode-option" ${attribute}="audio">${icon('audio')}<span><strong>音声練習</strong><small>相手役の音声に合わせて練習します。</small></span>${icon('chevron')}</button></div>`;}
 export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;let cleanup=()=>{},disposed=false;const player=new AudioPlayer();
  const holder=el('<div style="display:contents"></div>');main.append(holder);let active=null;
- function chooser(){cleanup();player.stop();const practiceParts=getPracticeParts(data,small.role,progress);const practiceHTML=practicePickerMarkup(practiceParts,small.range);holder.innerHTML=`<div class="page-scroll"><div class="page" style="max-width:860px"><div class="page-intro"><h1>セリフの練習</h1><p class="subtle">シーンを選ぶと練習方法を選択できます。範囲を手動で指定することもできます。</p></div><div class="role-box"><div style="min-width:0;flex:1"><label for="rehearsal-role">担当する役</label><select id="rehearsal-role" class="role-select">${ctx.roles().map(r=>`<option ${r===small.role?'selected':''}>${esc(r)}</option>`).join('')}</select></div></div><div data-group-search-host></div>${practiceHTML}<div class="section-heading" style="margin-top:26px"><h2>セリフ番号で範囲を調整</h2></div><div class="range-form"><label class="full">幕・場面<select id="range-scene"><option value="all">すべての場面</option>${data.scenes.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></label><label>開始位置<input type="number" id="range-from" min="1" value="${small.range.from||1}" inputmode="numeric"></label><label>終了位置<input type="number" id="range-to" min="1" value="${small.range.to||data.lines.length}" inputmode="numeric"></label></div><p id="range-note" class="subtle"></p><div id="range-error"></div>${modeOptionsMarkup()}${Object.entries(small.sessions||{}).filter(([,s])=>s.role===small.role).map(([mode,s])=>`<div class="setting-row"><div><strong>${mode==='translation'?'和訳練習':mode==='cloze'?'穴埋め練習':'音声練習'}の続き</strong><p>${esc(practiceRangeLabel(s.range,sceneName(s.range.scene)))} · ${s.index+1}番目</p></div><button class="secondary" data-resume="${mode}">再開 ${icon('arrow')}</button></div>`).join('')}<p class="keyboard-note">Space / Enterで正解表示・次へ、←で前に戻れます。</p></div></div>`;
+ function chooser(){cleanup();player.stop();const practiceParts=getPracticeParts(data,small.role,progress);const practiceHTML=practicePickerMarkup(practiceParts,small.range);holder.innerHTML=`<div class="page-scroll"><div class="page" style="max-width:860px"><div class="page-intro"><h1>セリフの練習</h1><p class="subtle">シーンを選ぶと練習方法を選択できます。範囲を手動で指定することもできます。</p></div><div class="role-box"><div style="min-width:0;flex:1"><label for="rehearsal-role">担当する役</label><select id="rehearsal-role" class="role-select">${ctx.roles().map(r=>`<option ${r===small.role?'selected':''}>${esc(r)}</option>`).join('')}</select></div></div><button type="button" class="group-search-launch secondary" data-group-search-launch aria-haspopup="dialog">${icon('search')}<span><strong>シーン検索</strong><small>集まったメンバーで練習できる区間を探す</small></span>${icon('chevron')}</button>${practiceHTML}<div class="section-heading" style="margin-top:26px"><h2>セリフ番号で範囲を調整</h2></div><div class="range-form"><label class="full">幕・場面<select id="range-scene"><option value="all">すべての場面</option>${data.scenes.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></label><label>開始位置<input type="number" id="range-from" min="1" value="${small.range.from||1}" inputmode="numeric"></label><label>終了位置<input type="number" id="range-to" min="1" value="${small.range.to||data.lines.length}" inputmode="numeric"></label></div><p id="range-note" class="subtle"></p><div id="range-error"></div>${modeOptionsMarkup()}${Object.entries(small.sessions||{}).filter(([,s])=>s.role===small.role).map(([mode,s])=>`<div class="setting-row"><div><strong>${mode==='translation'?'和訳練習':mode==='cloze'?'穴埋め練習':'音声練習'}の続き</strong><p>${esc(practiceRangeLabel(s.range,sceneName(s.range.scene)))} · ${s.index+1}番目</p></div><button class="secondary" data-resume="${mode}">再開 ${icon('arrow')}</button></div>`).join('')}<p class="keyboard-note">Space / Enterで正解表示・次へ、←で前に戻れます。</p></div></div>`;
  const scene=holder.querySelector('#range-scene'),from=holder.querySelector('#range-from'),to=holder.querySelector('#range-to');scene.value=small.range.scene||'all';
  function count(){return scene.value==='all'?data.lines.length:data.lines.filter(l=>l.scene===scene.value).length;}
  function update(reset=false){
@@ -45,10 +45,17 @@ export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;le
   // Search selection is independent from the user's individual role and range.
   const groupRoles=ctx.roles(),stored=small.groupSearch||{};
   const groupState={roles:Array.isArray(stored.roles)?[...new Set(stored.roles)].filter(r=>groupRoles.includes(r)):[],allowOthers:stored.allowOthers===true,sort:['score','script','length'].includes(stored.sort)?stored.sort:'score'};
-  const groupHost=holder.querySelector('[data-group-search-host]');
-  groupHost.innerHTML=groupSearchMarkup(groupRoles,groupState);
-  let groupResults=[],groupLimit=20;
-  const groupOutput=groupHost.querySelector('[data-group-results]');
+  let groupHost,groupOutput,groupResults=[],groupLimit=20,groupScroll=0;
+  const launch=holder.querySelector('[data-group-search-launch]');
+  launch.onclick=()=>openGroupSearch();
+  function openGroupSearch(restore=false){
+   if(!restore){groupScroll=0;groupLimit=20;}
+   openSheet('シーン検索',groupSearchMarkup(groupRoles,groupState),{wide:true,setup:sheet=>{
+    groupHost=sheet.querySelector('.group-search');groupOutput=groupHost.querySelector('[data-group-results]');
+    groupHost.addEventListener('click',handleGroupClick);
+    drawGroup(!restore);sheet.querySelector('.sheet-body').scrollTop=groupScroll;
+   }});
+  }
   function drawGroup(reset=true){
    if(reset)groupLimit=20;
    const found=searchPracticeScenes(data,groupState.roles,groupState);
@@ -56,23 +63,25 @@ export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;le
    const partial=!found.matches.length&&found.partial.length>0;
    groupHost.querySelectorAll('[data-group-role]').forEach(b=>b.setAttribute('aria-pressed',String(groupState.roles.includes(groupRoles[Number(b.dataset.groupRole)]))));
    groupHost.querySelectorAll('[data-group-mode]').forEach(b=>b.setAttribute('aria-pressed',String(groupState.allowOthers===(b.dataset.groupMode==='flex'))));
+   groupHost.querySelectorAll('[data-group-sort]').forEach(b=>b.setAttribute('aria-pressed',String(groupState.sort===b.dataset.groupSort)));
    groupHost.querySelector('.group-search-count').textContent=!groupState.roles.length?'参加する役を選択してください':groupState.roles.length+'人を選択 · '+found.matches.length+'件'+(partial?'（全員が出る区間なし）':'')+(groupState.allowOthers?' · 不在の役は全体の25%以下':'');
    groupOutput.innerHTML=partial?'<p class="subtle">一部のメンバーで練習できる候補</p>':'';
    if(!groupResults.length&&groupState.roles.length)groupOutput.innerHTML='<p class="subtle">該当する区間がありません。役や条件を変更してください。</p>';
    groupOutput.insertAdjacentHTML('beforeend',groupResults.slice(0,groupLimit).map(p=>groupResultMarkup(p,groupRoles,partial)).join('')+(groupResults.length>groupLimit?'<button type="button" class="secondary group-more" data-group-more>さらに表示</button>':''));
   }
   function saveGroup(){small.groupSearch={...groupState,roles:[...groupState.roles]};save();drawGroup();}
-  groupHost.addEventListener('click',e=>{
+  function handleGroupClick(e){
    const b=e.target.closest('button');if(!b)return;
    if(b.hasAttribute('data-group-role')){const r=groupRoles[Number(b.dataset.groupRole)];groupState.roles=groupState.roles.includes(r)?groupState.roles.filter(x=>x!==r):[...groupState.roles,r];saveGroup();}
    else if(b.hasAttribute('data-group-mode')){groupState.allowOthers=b.dataset.groupMode==='flex';saveGroup();}
+   else if(b.hasAttribute('data-group-sort')){groupState.sort=b.dataset.groupSort;saveGroup();}
    else if(b.hasAttribute('data-group-more')){groupLimit+=20;drawGroup(false);}
-   else if(b.hasAttribute('data-group-result')){const p=groupResults.find(x=>x.id===b.dataset.groupResult);if(p)openGroup(p);}
-  });
-  groupHost.querySelector('[data-group-sort]').onchange=e=>{groupState.sort=e.target.value;saveGroup();};
+   else if(b.hasAttribute('data-group-result')){const p=groupResults.find(x=>x.id===b.dataset.groupResult);if(p){groupScroll=groupHost.closest('.sheet-body').scrollTop;openGroup(p);}}
+  }
   function openGroup(p){
    const range={scene:p.scene,from:p.from,to:p.to};
-   openSheet('練習区間',`<div class="practice-mode-summary"><strong>${esc(p.title)}</strong><p class="subtle">${esc(p.sceneTitle)} · ${p.from}–${p.to}番 · 全${p.length}件</p><p>${p.byRole.map(r=>esc(r.role)+' '+r.count+'件').join(' / ')}</p>${p.otherCount?`<p class="subtle">不在の役：${p.others.map(r=>esc(r.role)+' '+r.count+'件').join('、')}</p>`:''}</div><button type="button" class="primary group-open-script" data-group-open>台本を開く</button><h3 class="group-individual-heading">個人練習（${esc(small.role)}）</h3>${modeOptionsMarkup('data-group-individual')}<div class="practice-mode-error"></div>`,{setup:sheet=>{
+   openSheet('練習区間',`<button type="button" class="secondary group-back-search" data-back-search>${icon('back')} 検索結果に戻る</button><div class="practice-mode-summary"><strong>${esc(p.title)}</strong><p class="subtle">${esc(p.sceneTitle)} · ${p.from}–${p.to}番 · 全${p.length}件</p><p>${p.byRole.map(r=>esc(r.role)+' '+r.count+'件').join(' / ')}</p>${p.otherCount?`<p class="subtle">不在の役：${p.others.map(r=>esc(r.role)+' '+r.count+'件').join('、')}</p>`:''}</div><button type="button" class="primary group-open-script" data-group-open>台本を開く</button><h3 class="group-individual-heading">個人練習（${esc(small.role)}）</h3>${modeOptionsMarkup('data-group-individual')}<div class="practice-mode-error"></div>`,{setup:sheet=>{
+    sheet.querySelector('[data-back-search]').onclick=()=>openGroupSearch(true);
     sheet.querySelector('[data-group-open]').onclick=()=>{closeSheet({immediate:true});showGroupScript(p,range);};
     sheet.querySelectorAll('[data-group-individual]').forEach(b=>b.onclick=()=>{scene.value=range.scene;from.value=range.from;to.value=range.to;update();beginPractice(b.dataset.groupIndividual,range,sheet.querySelector('.practice-mode-error'),true);});
    }});
@@ -85,10 +94,9 @@ export function mountRehearsal(main,ctx){const {data,small,progress,save}=ctx;le
    for(const line of lines){const node=speechNode(line,ctx,{words:false});node.classList.remove('mine');node.classList.add('group-speech');node.classList.toggle('group-absent',!chosen.has(line.speaker));node.style.setProperty('--role-color',chosen.has(line.speaker)?GROUP_COLORS[groupRoles.indexOf(line.speaker)%GROUP_COLORS.length]:'var(--muted)');body.append(node);}
    const onProgress=()=>{for(const node of body.querySelectorAll('[data-id]'))updateSpeech(node,progress[node.dataset.id]);};
    window.addEventListener('progresschange',onProgress);cleanup=()=>window.removeEventListener('progresschange',onProgress);
-   holder.querySelector('[data-group-back]').onclick=()=>{chooser();holder.querySelector('[data-group-search-host]')?.scrollIntoView({block:'start'});};
+   holder.querySelector('[data-group-back]').onclick=()=>{chooser();holder.querySelector('[data-group-search-launch]')?.click();};
    holder.querySelector('.group-script-scroll').scrollTop=0;
   }
-  drawGroup();
  enhanceSelects(holder);
  }
  function start(mode,range,lines,index){cleanup();player.stop();if(mode==='cloze'||mode==='translation'){cleanup=mountCloze(holder,ctx,lines,range,index,chooser,mode);return;}let state=createSession(lines,small.role,mode,index??0),epoch=0,playingError='',revealed=new Set(),lineNodes=[],scroller,body,controls,stage,answerAudioId=null,answerAudioCleanup=()=>{};

@@ -28,3 +28,18 @@ test('ranking prefers balanced substantial dialogue and sorting is deterministic
  assert.equal(r.matches[0].from,9);
  assert.equal(searchPracticeScenes(data,['A','B','C'],{sort:'length'}).matches[0].from,1);
 });
+
+test('group search opens on demand in a sheet, with inline sort controls and return path',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {groupSearchMarkup}=await import('../dist/modules/practice-scenes-ui.js');
+ const source=await readFile(new URL('../dist/modules/rehearsal.js',import.meta.url),'utf8');
+ assert.match(source,/data-group-search-launch aria-haspopup="dialog"/);
+ assert.doesNotMatch(source,/<div data-group-search-host/);
+ assert.match(source,/launch\.onclick=\(\)=>openGroupSearch\(\)/);
+ assert.match(source,/openSheet\('シーン検索',groupSearchMarkup/);
+ assert.match(source,/data-back-search/);
+ const markup=groupSearchMarkup(['A','B'],{roles:['A'],allowOthers:false,sort:'script'});
+ assert.match(markup,/data-group-role="0" aria-pressed="true"/);
+ assert.match(markup,/data-group-sort="script" aria-pressed="true"/);
+ assert.doesNotMatch(markup,/<select/);
+});

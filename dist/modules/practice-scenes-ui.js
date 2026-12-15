@@ -32,9 +32,9 @@ export function practicePickerMarkup(parts,range){
 
 export const GROUP_COLORS=['#2563eb','#087f5b','#b45309','#9333ea','#be185d','#087e8b','#76551e','#64748b','#a23a34'];
 export function groupSearchMarkup(roles,state){
- return `<section class="group-search" aria-label="シーン検索"><div class="practice-picker-heading"><h2>シーン検索</h2><p>集まったメンバーで練習できる区間を探す</p></div>
+ return `<section class="group-search" aria-label="シーン検索"><p class="subtle">参加する役を選択してください。</p>
  <div class="group-role-grid" role="group" aria-label="参加する役">${roles.map((role,i)=>`<button type="button" class="group-role" data-group-role="${i}" aria-pressed="${state.roles.includes(role)}" style="--role-color:${GROUP_COLORS[i%GROUP_COLORS.length]}"><span aria-hidden="true" class="group-dot"></span>${esc(role)}</button>`).join('')}</div>
- <div class="group-search-options"><div class="group-mode" role="group" aria-label="検索条件"><button type="button" data-group-mode="exact" aria-pressed="${!state.allowOthers}">選んだ役のみ</button><button type="button" data-group-mode="flex" aria-pressed="${!!state.allowOthers}">他の役も許容</button></div><label class="group-sort">並び順<select data-group-sort><option value="score" ${state.sort==='score'?'selected':''}>練習適性順</option><option value="script" ${state.sort==='script'?'selected':''}>台本順</option><option value="length" ${state.sort==='length'?'selected':''}>セリフ数順</option></select></label></div>
+ <div class="group-search-options"><div class="group-mode" role="group" aria-label="検索条件"><button type="button" data-group-mode="exact" aria-pressed="${!state.allowOthers}">選んだ役のみ</button><button type="button" data-group-mode="flex" aria-pressed="${!!state.allowOthers}">他の役も許容</button></div><div class="group-mode group-sort" role="group" aria-label="並び順">${[['score','練習適性順'],['script','台本順'],['length','セリフ数順']].map(([value,label])=>`<button type="button" data-group-sort="${value}" aria-pressed="${state.sort===value}">${label}</button>`).join('')}</div></div>
  <p class="subtle group-search-count" aria-live="polite"></p><div data-group-results></div></section>`;
 }
 export function groupResultMarkup(p,roles,partial=false){
